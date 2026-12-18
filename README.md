@@ -1,5 +1,7 @@
 # sih-sus-desfechos-maternos
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25398397.svg)](https://doi.org/10.5281/zenodo.25398397)
+
 Variáveis do Sistema de Informações Hospitalares do SUS (SIH-SUS) para a análise de desfechos maternos: avaliação nas internações para o parto, Brasil, 2015–2025.
 
 Este repositório contém o código das análises do artigo de mesmo tema. O estudo avalia, campo a campo e ano a ano, o preenchimento da Autorização de Internação Hospitalar (AIH) nas internações para o parto, a estabilidade dos desfechos maternos registrados no sistema (óbito hospitalar e near miss materno) e o efeito de mudanças normativas sobre os registros. O objetivo é identificar o que o SIH-SUS já permite analisar sobre a saúde materna e o que precisaria ser preenchido ou incluído para que o sistema sustente análises individuais, no contexto da transformação digital do SUS.
@@ -103,9 +105,9 @@ As limitações do SIH-SUS para análises epidemiológicas, com a norma de orige
 
 Até a publicação do artigo, cite o repositório:
 
-> Soares MQ, Reami ER, Souza LGA, Chiavegatto Filho ADP. sih-sus-desfechos-maternos: variáveis do SIH-SUS para a análise de desfechos maternos, Brasil, 2015–2025 [código]. São Paulo: LABDAPS, Faculdade de Saúde Pública da USP; 2026. Disponível em: https://github.com/labdaps/sih-sus-desfechos-maternos
+> Soares MQ, Reami ER, Souza LGA, Chiavegatto Filho ADP. sih-sus-desfechos-maternos [código]. Zenodo; 2026. https://doi.org/10.5281/zenodo.25398397
 
-Os metadados de citação estão em [`CITATION.cff`](CITATION.cff). Depois do primeiro release, o DOI do Zenodo será acrescentado aqui.
+Os metadados de citação estão em [`CITATION.cff`](CITATION.cff).
 
 ## Autoria e financiamento
 

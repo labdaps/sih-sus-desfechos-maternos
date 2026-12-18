@@ -15,6 +15,7 @@ authors:
   - given-names: Alexandre Dias Porto
     family-names: Chiavegatto Filho
     affiliation: "LABDAPS, Faculdade de Saúde Pública, Universidade de São Paulo"
+doi: 10.5281/zenodo.25398397
 repository-code: "https://github.com/labdaps/sih-sus-desfechos-maternos"
 license: MIT
 keywords:
