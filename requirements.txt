@@ -1,0 +1,8 @@
+elasticsearch==7.16.0
+pandas>=2.0
+numpy>=1.24
+pyarrow>=14.0
+# só para executar os notebooks fora do Colab
+nbclient>=0.9
+nbformat>=5.9
+ipykernel>=6.0

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Se usar este código ou estes resultados, cite-os como abaixo."
+title: "Variáveis do SIH-SUS para a análise de desfechos maternos: código e resultados (internações para o parto, Brasil, 2015-2025)"
+type: software
+authors:
+  - given-names: Marcela Quaresma
+    family-names: Soares
+    affiliation: "LABDAPS, Faculdade de Saúde Pública, Universidade de São Paulo"
+  - given-names: Elderclei Regis
+    family-names: Reami
+    affiliation: "LABDAPS, Faculdade de Saúde Pública, Universidade de São Paulo"
+  - given-names: Letícia Gabrielle de Assis
+    family-names: Souza
+    affiliation: "LABDAPS, Faculdade de Saúde Pública, Universidade de São Paulo"
+  - given-names: Alexandre Dias Porto
+    family-names: Chiavegatto Filho
+    affiliation: "LABDAPS, Faculdade de Saúde Pública, Universidade de São Paulo"
+repository-code: "https://github.com/labdaps/sih-sus-desfechos-maternos"
+license: MIT
+keywords:
+  - SIH-SUS
+  - sistemas de informação em saúde
+  - qualidade dos dados
+  - saúde materna
+  - near miss materno
+  - PCDaS
+abstract: >-
+  Avaliação, campo a campo e ano a ano, do preenchimento da Autorização de
+  Internação Hospitalar (AIH reduzida) do SIH-SUS nas internações para o parto,
+  Brasil, 2015-2025 (20.420.860 internações), com análises complementares sobre
+  laqueadura tubária, diagnóstico secundário e near miss materno, óbito
+  hospitalar comparado ao SIM e raça/cor. Dados acessados pela PCDaS/ICICT/Fiocruz.

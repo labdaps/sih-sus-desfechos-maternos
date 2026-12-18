@@ -1,0 +1,115 @@
+campo,grupo,aplica_se_a,pct_sem_informacao_2025
+UF_ZI,Informativo,,0.0
+ANO_CMPT,Informativo,,0.0
+MES_CMPT,Informativo,,0.0
+ESPEC,Informativo,,0.0
+CGC_HOSP,Condicional,estabelecimento com CNPJ próprio,32.7
+N_AIH,Informativo,,0.0
+IDENT,Informativo,,0.0
+CEP,Informativo,,0.0
+MUNIC_RES,Informativo,,0.0
+NASC,Informativo,,0.0
+SEXO,Informativo,,0.0
+UTI_MES_IN,Desativado,,0.0
+UTI_MES_AN,Desativado,,0.0
+UTI_MES_AL,Desativado,,0.0
+UTI_MES_TO,Informativo,,0.0
+MARCA_UTI,Informativo,,0.0
+UTI_INT_IN,Desativado,,0.0
+UTI_INT_AN,Desativado,,0.0
+UTI_INT_AL,Desativado,,0.0
+UTI_INT_TO,Desativado,,0.0
+DIAR_ACOM,Informativo,,0.0
+QT_DIARIAS,Informativo,,0.0
+PROC_SOLIC,Informativo,,0.0
+PROC_REA,Informativo,,0.0
+VAL_SH,Informativo,,0.0
+VAL_SP,Informativo,,0.0
+VAL_SADT,Desativado,,0.0
+VAL_RN,Desativado,,0.0
+VAL_ACOMP,Desativado,,0.0
+VAL_ORTP,Desativado,,0.0
+VAL_SANGUE,Desativado,,0.0
+VAL_SADTSR,Desativado,,0.0
+VAL_TRANSP,Desativado,,0.0
+VAL_OBSANG,Desativado,,0.0
+VAL_PED1AC,Desativado,,0.0
+VAL_TOT,Informativo,,0.0
+VAL_UTI,Informativo,,0.0
+US_TOT,Informativo,,0.0
+DT_INTER,Informativo,,0.0
+DT_SAIDA,Informativo,,0.0
+DIAG_PRINC,Informativo,,0.0
+DIAG_SECUN,Desativado,,100.0
+COBRANCA,Informativo,,0.0
+NATUREZA,Desativado,,100.0
+NAT_JUR,Informativo,,0.0
+GESTAO,Informativo,,0.0
+RUBRICA,Desativado,,100.0
+IND_VDRL,Informativo,,0.0
+MUNIC_MOV,Informativo,,0.0
+COD_IDADE,Informativo,,0.0
+IDADE,Informativo,,0.0
+DIAS_PERM,Informativo,,0.0
+MORTE,Informativo,,0.0
+NACIONAL,Informativo,,0.0
+NUM_PROC,Inexistente,,100.0
+CAR_INT,Informativo,,0.0
+TOT_PT_SP,Desativado,,100.0
+CPF_AUT,Inexistente,,100.0
+HOMONIMO,Informativo,,0.0
+NUM_FILHOS,Condicional,esterilização cirúrgica,90.6
+INSTRU,Condicional,esterilização cirúrgica,90.5
+CID_NOTIF,Condicional,esterilização cirúrgica,90.5
+CONTRACEP1,Condicional,esterilização cirúrgica,90.5
+CONTRACEP2,Condicional,esterilização cirúrgica,91.8
+GESTRISCO,Sem informação,,97.5
+INSC_PN,Sem informação,,79.7
+SEQ_AIH5,Desativado,,100.0
+CBOR,Desativado,,100.0
+CNAER,Desativado,,100.0
+VINCPREV,Desativado,,100.0
+GESTOR_COD,Condicional,autorização excepcional do gestor,97.0
+GESTOR_TP,Condicional,autorização excepcional do gestor,89.5
+GESTOR_CPF,Condicional,autorização excepcional do gestor,89.5
+GESTOR_DT,Inexistente,autorização excepcional do gestor,100.0
+CNES,Informativo,,0.0
+CNPJ_MANT,Condicional,estabelecimento com mantenedora,37.8
+INFEHOSP,Inexistente,,100.0
+CID_ASSO,Desativado,,100.0
+CID_MORTE,Desativado,,100.0
+COMPLEX,Informativo,,0.0
+FINANC,Informativo,,0.0
+FAEC_TP,Inexistente,,100.0
+REGCT,Condicional,estabelecimento com regra contratual,80.4
+RACA_COR,Informativo,,0.0
+ETNIA,Condicional,raça/cor indígena,99.1
+SEQUENCIA,Informativo,,0.0
+REMESSA,Informativo,,0.0
+AUD_JUST,Condicional,AIH sem Cartão Nacional de Saúde,99.7
+SIS_JUST,Condicional,AIH sem Cartão Nacional de Saúde,99.8
+VAL_SH_FED,Desativado,,0.0
+VAL_SP_FED,Desativado,,0.0
+VAL_SH_GES,Informativo,,0.0
+VAL_SP_GES,Informativo,,0.0
+VAL_UCI,Desativado,,0.0
+MARCA_UCI,Desativado,,0.0
+FONTE_ORC,Sem informação,,100.0
+DIAGSEC1,Sem informação,,87.3
+DIAGSEC2,Sem informação,,97.4
+DIAGSEC3,Sem informação,,99.0
+DIAGSEC4,Sem informação,,99.6
+DIAGSEC5,Sem informação,,99.8
+DIAGSEC6,Sem informação,,99.9
+DIAGSEC7,Sem informação,,100.0
+DIAGSEC8,Sem informação,,100.0
+DIAGSEC9,Sem informação,,100.0
+TPDISEC1,Condicional,diagnóstico secundário 1 registrado,87.3
+TPDISEC2,Condicional,diagnóstico secundário 2 registrado,97.4
+TPDISEC3,Condicional,diagnóstico secundário 3 registrado,99.0
+TPDISEC4,Condicional,diagnóstico secundário 4 registrado,99.6
+TPDISEC5,Condicional,diagnóstico secundário 5 registrado,99.8
+TPDISEC6,Condicional,diagnóstico secundário 6 registrado,99.9
+TPDISEC7,Condicional,diagnóstico secundário 7 registrado,100.0
+TPDISEC8,Condicional,diagnóstico secundário 8 registrado,100.0
+TPDISEC9,Condicional,diagnóstico secundário 9 registrado,100.0

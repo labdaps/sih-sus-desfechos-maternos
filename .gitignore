@@ -1,0 +1,23 @@
+# Dados: microdados do DATASUS e rótulos por AIH não entram no repositório
+dados/
+*.dbc
+*.dbf
+*.parquet
+*.csv.gz
+*.zip
+
+# credenciais e ambiente
+.env
+*.env
+.venv/
+venv/
+
+# Python e Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
