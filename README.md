@@ -32,7 +32,7 @@ Os microdados não são redistribuídos. O repositório contém apenas código e
 | [`resultados/`](resultados/) | Tabelas produzidas pelos notebooks (CSV), com dados agregados | |
 | [`scripts/executar_notebook.py`](scripts/executar_notebook.py) | Executa um notebook fora do Colab e grava as saídas no próprio arquivo | |
 
-A análise de near miss do segundo notebook usa os rótulos por AIH produzidos na etapa de definição do desfecho (`02_desfecho_rotulos_por_aih`), na definição composta `def_nm_sem_dxprinc_sem_uti`. Essa etapa combina os diagnósticos do RD com os procedimentos do SP, obtidos do healthbr-data (`01_extracao_rd_sp_healthbr`). A definição não é refeita no notebook. A correspondência entre o espelho e os arquivos originais do DATASUS foi conferida em uma UF e competência (Goiás, junho de 2023).
+A análise de near miss do segundo notebook usa os rótulos por AIH produzidos na etapa de definição do desfecho (`02_desfecho_rotulos_por_aih`), na definição composta `def_nm_sem_dxprinc_sem_uti`. Essa etapa combina os diagnósticos do RD com os procedimentos do SP, obtidos do healthbr-data (`01_extracao_rd_sp_healthbr`). A definição não é refeita no notebook. Os rótulos cobrem o Brasil inteiro (as 27 unidades da federação, de 2015 a 2025), e a análise de near miss é feita em todas elas.
 
 Os rótulos não estão no repositório. O notebook 02 os lê de `dados/rotulos_sp.parquet` ou, no Colab, da pasta `por_aih/` no Google Drive.
 
