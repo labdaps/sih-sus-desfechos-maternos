@@ -16,7 +16,7 @@ Este repositório contém o código das análises do artigo de mesmo tema. O est
 | População | internações para o parto de mulheres de 10 a 49 anos (20.420.860 internações na execução de referência) |
 | Campos avaliados | os 114 campos do layout RD; as variáveis derivadas pela PCDaS são usadas apenas para selecionar a população |
 | Fonte complementar | Sistema de Informações sobre Mortalidade (SIM), índice `datasus-sim` da PCDaS, para a comparação dos óbitos maternos |
-| Serviços profissionais (SP) | arquivos SP do SIH-SUS, que registram cada ato faturado na internação; não estão na PCDaS e foram obtidos do espelho em Parquet do projeto healthbr-data (Bissoli, 2026), com partições por competência e UF iguais às dos arquivos do DATASUS; usados apenas na identificação do near miss |
+| Serviços profissionais (SP) | arquivos SP do SIH-SUS, que registram cada ato faturado na internação; não estão na PCDaS e foram obtidos do espelho em Parquet do projeto [healthbr-data](https://github.com/SidneyBissoli/healthbr-data) (Bissoli, 2026), com partições por competência e UF iguais às dos arquivos do DATASUS; usados apenas na identificação do near miss |
 | Tabela de procedimentos | Tabela de Procedimentos, Medicamentos e OPM do SUS (SIGTAP), uma versão por ano, do FTP do DATASUS; usada para classificar os atos do SP |
 
 A unidade de análise é a internação para o parto. Cada parto corresponde a uma internação, de modo que não há reinternações do mesmo episódio; a exceção é a transferência, em que um mesmo parto pode gerar duas AIH.
@@ -86,18 +86,18 @@ As limitações do SIH-SUS para análises epidemiológicas, com a norma de orige
 
 | Achado deste projeto | Nota em sih-sus-analises |
 | --- | --- |
-| Raça/cor: o código 99 cai de 20,0% em 2022 para 2,7% em 2023 e zero depois, e a categoria parda absorve a maior parte | [05](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/05-ignorado-falso.md), [12](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/12-raca-cor-no-tempo.md) |
+| Raça/cor: o código 99 cai de 20,0% em 2022 para 2,7% em 2023 e zero depois; no total do Brasil, a categoria parda absorve a maior parte, mas o excesso de parda em relação à redistribuição proporcional não se repete entre as UFs (positivo em 13, negativo em 14) | [05](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/05-ignorado-falso.md), [12](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/12-raca-cor-no-tempo.md) |
 | Campos vazios ou constantes nas internações para o parto; número de filhos, escolaridade e contracepção preenchidos só na laqueadura | [09](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/09-campos-vazios-obstetricia.md) |
 | Procedimento realizado é o faturado (laqueadura no `PROC_REA`) | [08](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/08-procedimento-faturado.md) |
 | Diagnóstico secundário ausente na maioria dos estabelecimentos e associado à frequência de near miss | [15](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/15-diagnostico-sem-critica.md) |
-| Óbito materno na internação para o parto, pelos motivos de saída 61 a 67, comparado ao SIM | [04](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/04-obito-materno-motivos.md), [11](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/11-causa-do-obito.md) |
+| Óbito materno na internação para o parto, pelos motivos de saída 61 a 67, comparado ao SIM. A razão SIH/SIM não mede sub-registro, porque o SIM inclui a rede privada, o aborto, a gestação e o puerpério; como o SIH deveria ser um subconjunto do SIM, razão acima de 1 indica registro errado de óbito no SIH (Tocantins em cinco anos, até 4,8; Goiás em 2023 e 2024; Distrito Federal em 2022) | [04](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/04-obito-materno-motivos.md), [11](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/11-causa-do-obito.md) |
 | Campos de UTI e de diárias com zero como valor válido | [07](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/07-uti-disponibilidade.md), [13](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/13-diarias-acompanhante.md), [14](https://github.com/marcelaqs/sih-sus-analises/blob/main/limitacoes/14-diarias-nao-sao-permanencia.md) |
 
 ## Relação com outros repositórios
 
 - [`sih-sus-analises`](https://github.com/marcelaqs/sih-sus-analises): limitações do SIH-SUS para análises epidemiológicas em geral, com a norma de origem de cada uma (ver a seção anterior).
 - [`omnisus`](https://github.com/raphaelfh/omnisus): dicionário e layouts dos arquivos do SIH-SUS, usados para a lista de campos e para os códigos de cada campo.
-- healthbr-data (Bissoli, 2026): espelho em Parquet dos arquivos do DATASUS, fonte dos arquivos SP usados na definição do near miss.
+- [`healthbr-data`](https://github.com/SidneyBissoli/healthbr-data) (Bissoli, 2026): espelho em Parquet dos arquivos do DATASUS, fonte dos arquivos SP usados na definição do near miss.
 
 ## Como citar
 

@@ -40,7 +40,12 @@
       "identifier": "https://github.com/raphaelfh/omnisus",
       "relation": "references",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/SidneyBissoli/healthbr-data",
+      "relation": "references",
+      "resource_type": "dataset"
     }
   ],
-  "notes": "Marcela Quaresma Soares recebe bolsa de pós-doutorado da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), processo nº 2024/07552-3. Os arquivos SP do SIH-SUS usados na definição do near miss foram obtidos do espelho em Parquet do projeto healthbr-data (Bissoli, 2026)."
+  "notes": "Marcela Quaresma Soares recebe bolsa de pós-doutorado da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), processo nº 2024/07552-3. Os arquivos SP do SIH-SUS usados na definição do near miss foram obtidos do espelho em Parquet do projeto healthbr-data (Bissoli, 2026; https://github.com/SidneyBissoli/healthbr-data)."
 }
