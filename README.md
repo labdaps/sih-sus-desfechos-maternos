@@ -29,12 +29,20 @@ Os microdados não são redistribuídos. O repositório contém apenas código e
 | --- | --- | --- |
 | [`notebooks/campos_01_completude.ipynb`](notebooks/campos_01_completude.ipynb) | Preenchimento dos 114 campos por ano, classificação dos campos (inexistente, desativado, condicional, pouco informativo, informativo) e mudanças no período | Tabela 1 e material suplementar |
 | [`notebooks/campos_02_analises_complementares.ipynb`](notebooks/campos_02_analises_complementares.ipynb) | Campos sobre a mulher e laqueadura tubária; diagnóstico secundário e near miss por estabelecimento; óbito materno no SIH-SUS e no SIM por unidade da federação; raça/cor antes e depois da eliminação do código "sem informação" | Seções de resultados e discussão |
+| [`notebooks/near_miss/01_extracao_rd_sp_healthbr.ipynb`](notebooks/near_miss/01_extracao_rd_sp_healthbr.ipynb) | Extração dos arquivos RD e SP do SIH-SUS do healthbr-data, por competência e UF, e da tabela SIGTAP de cada ano | Etapa anterior à Figura 1A |
+| [`notebooks/near_miss/02_desfecho_rotulos_por_aih.ipynb`](notebooks/near_miss/02_desfecho_rotulos_por_aih.ipynb) | Rótulos de near miss materno e de condição potencialmente ameaçadora da vida (PLTC) por AIH, com a via de cada critério | Etapa anterior à Figura 1A |
+| [`criterios/codigos_morbidade_materna_revisado_nakamura.csv`](criterios/codigos_morbidade_materna_revisado_nakamura.csv) | Planilha de critérios (CID e procedimentos), a partir de Nakamura-Pereira et al. (2013) e Correa et al. (2023) | |
 | [`resultados/`](resultados/) | Tabelas produzidas pelos notebooks (CSV), com dados agregados | |
 | [`scripts/executar_notebook.py`](scripts/executar_notebook.py) | Executa um notebook fora do Colab e grava as saídas no próprio arquivo | |
 
-A análise de near miss do segundo notebook usa os rótulos por AIH produzidos na etapa de definição do desfecho (`02_desfecho_rotulos_por_aih`), na definição composta `def_nm_sem_dxprinc_sem_uti`. Essa etapa combina os diagnósticos do RD com os procedimentos do SP, obtidos do healthbr-data (`01_extracao_rd_sp_healthbr`). A definição não é refeita no notebook. Os rótulos cobrem o Brasil inteiro (as 27 unidades da federação, de 2015 a 2025), e a análise de near miss é feita em todas elas.
+### Definição do near miss
 
-Os rótulos não estão no repositório. O notebook 02 os lê de `dados/rotulos_sp.parquet` ou, no Colab, da pasta `por_aih/` no Google Drive.
+A análise de near miss de `campos_02` usa os rótulos por AIH da definição composta `def_nm_sem_dxprinc_sem_uti`: near miss por diagnóstico secundário ou por procedimento, sem a via do diagnóstico principal e sem as diárias de UTI. Os rótulos são produzidos pelos dois notebooks de [`notebooks/near_miss/`](notebooks/near_miss/), que devem ser executados antes:
+
+1. `01_extracao_rd_sp_healthbr` baixa do healthbr-data os arquivos RD e SP das 27 UF, de 2015 a 2025, e a tabela SIGTAP. Requer as credenciais de acesso ao healthbr-data nos segredos do Colab (`HEALTHBR_KEY_ID` e `HEALTHBR_SECRET`).
+2. `02_desfecho_rotulos_por_aih` aplica a planilha de [`criterios/`](criterios/) aos diagnósticos do RD e aos procedimentos do SP e grava uma linha por AIH em `por_aih/`. A planilha deve ser copiada para a pasta `criterios/` da saída do notebook 01 no Google Drive. A versão usada no artigo tem SHA-256 começando por `f0b9861ddc64`, valor que o notebook grava em `config_rotulos.json`. A execução de referência resultou em 25.993.928 AIH obstétricas com registro no SP e 401.785 AIH com near miss.
+
+Os rótulos cobrem o Brasil inteiro (as 27 unidades da federação, de 2015 a 2025). `campos_02` não refaz a definição: lê os rótulos da pasta `por_aih/` no Google Drive ou, fora do Colab, de `dados/rotulos_sp.parquet`. Os rótulos e os microdados não estão no repositório. Os notebooks de `near_miss/` citam um notebook 03 (coorte e amostra para a predição), que pertence a outro estudo e não faz parte deste repositório.
 
 ## Execução
 

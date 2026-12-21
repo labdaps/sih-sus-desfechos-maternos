@@ -1,0 +1,38 @@
+﻿grupo;criterio;tipo;codigo;onde_procurar;fonte;conferido;observacao
+near_miss;disfuncao_cardiovascular;cid;D62,E86,O751,R571,O031,O036,O041,O046,O051,O056,O061,O066,O071,O076,O081,O441,O45,O458,O459,O46,O468,O469,O67,O678,O679,O694,O710,O711,O72,O720,O721,O722,O900,R57,R578,R579,T794,T811,T882,T886,A021,A227,A267,A327,A40,A400,A401,A402,A403,A408,A409,A41,A410,A411,A412,A413,A414,A415,A418,A419,A427,A548,B377,K350,K359,K650,K658,K659,M869,N700,N709,N710,N733,N735,O030,O035,O040,O045,O050,O055,O060,O065,O070,O075,O080,O082,O083,O411,O753,O85,O86,O860,O868,O883,R10,T802,I110,I130,I132,I50,I500,I501,I509,R570,I420,I421,I428,I429,I438,O903,I46,I460,I469,O754,O29,O290,O291,O293,O295,O298,O299,O74,O742,O744,O746,O748,O749,O89,O891,O893,O895,O898,O899,T883,T885,E05,E050,E051,E052,E053,E054,E055,E058,E059,E060,E062,O085;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 4;sim;"044.1 no artigo interpretado como O441 | Nakamura-Pereira et al. (2013), Tabela 3, p. 1338: reproduz 044.1 e R57.1. como no Quadro 1 de Correa; equivalência após normalização para O441 e R571."
+near_miss;disfuncao_cardiovascular;procedimento;0303060212,0303060107,0303060026,0303060069,0303060182,0303060255,0303060077,0303100010,0303010037,0303150033,0407040250,0303070080,0409060160,0411010085,0415010012,0407040030,0407040013,0401010031,0401010104,0303060050;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 4;nao;"03030600026 no artigo: removido zero excedente; confirmar no SIGTAP | 045010012 no artigo: adotado 0415010012, mesmo procedimento na p. 7; confirmar no SIGTAP | Nakamura-Pereira et al. (2013), Tabela 3, p. 1338: também publica 03030600026 e 045010012; não confirma as correções adotadas no CSV. Sem outras diferenças."
+near_miss;disfuncao_respiratoria;cid;J81,I26,I260,I269,O032,O037,O042,O047,O052,O057,O062,O067,O072,O077,O082,O88,O880,O881,O882,O883,O29,O293,O295,O296,O298,O299,O74,O740,O741,O747,O89,O890,O896,T884,T885,J80,J96,J960,J969,R092;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 5;sim;
+near_miss;disfuncao_respiratoria;procedimento;0303060131,0303060140,0303140135;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 5;sim;
+near_miss;disfuncao_renal;cid;R34,O084,O904,E722,I120,I131,I132,N17,N170,N171,N172,N178,N179,N180;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 5;sim;
+near_miss;disfuncao_renal;procedimento;0305010042,0305010093,0305010107,0305010115,0305010123,0305010131,0305020048;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 5;sim;"Dois códigos de hemodiálise concatenados no artigo; separados | Excluídos os quatro códigos de hemodiálise não vigentes em 2014-2016, conforme nota do artigo | Nakamura-Pereira et al. (2013), Tabela 3, p. 1338: inclui adicionalmente 0305010050, 0305010069, 0305010077 e 0305010085 (hemodiálise), removidos por Correa et al. (2023) por não estarem vigentes em 2014-2016. Confirma separadamente 0305010042 e 0305010093, concatenados no Quadro 1 de Correa. Nenhuma alteração na lista atual."
+near_miss;disfuncao_hematologica;cid;D65,D68,D689,D694,D695,D696,D820,O450,O460,O670,O723;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 5;sim;
+near_miss;disfuncao_hematologica;procedimento;0303020067,0306020076,0306020084,0306020092,0306020106,0306020114;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 5;sim;
+near_miss;disfuncao_hepatica;cid;K72,K720,K729,O266,O984,R17;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 5;sim;
+near_miss;disfuncao_hepatica;procedimento;0303070072,0303010118;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 5;sim;
+near_miss;disfuncao_neurologica;cid;R40,R402,E15,G936,I60,I600,I601,I602,I603,I604,I605,I606,I607,I609,I61,I610,I611,I612,I613,I614,I615,I616,I618,I619,I64,I691,O225,O15,O150,O151,O152,O159,G400,G401,G402,G403,G404,G405,G406,G407,G408,G409,O292,O743,O892,E100,E101,E110,E111,E120,E121,E130,E131,E140,E141;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 5;sim;
+near_miss;disfuncao_neurologica;procedimento;0802010083,0802010091,0802010105,0303040076,0303100028,0303040165;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 5;sim;"Nota do CSV original: diárias de UTI no SP; comparar com UTI_MES_TO > 0 no RD"
+near_miss;outros;cid;;;Correa 2023 Quadro 1 p. 6;sim;Sem código informado no Quadro 1
+near_miss;outros;procedimento;0409060135,0409060127,0411020030,0409060119;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 6;sim;
+pltc;disturbios_hemorragicos;cid;O450,O458,O459,O720,O730,O008,O009,O081,O721,O722,O723,O710,O711;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 6;sim;
+pltc;disturbios_hemorragicos;procedimento;0411020048;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 6;sim;
+pltc;disturbios_hipertensivos;cid;O11,O141,O150,O151,O152,O159,I674;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 6;sim;
+pltc;disturbios_hipertensivos;procedimento;0303100036,0303100028;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 6;sim;"Eclâmpsia também consta em near miss, disfunção neurológica; preservada em ambos conforme artigo"
+pltc;outros_disturbios_sistemicos;cid;O85,J81,J960,J969,R568,A418,A419,O085,O083,O751,R570,R571,R578,R579,T811,D695,D696,E054,E055,E058,E059;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 6;sim;
+pltc;outros_disturbios_sistemicos;procedimento;0303060131,0303060069,0303060077,0303020067;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 6;sim;
+pltc;transfusao_sanguinea;cid;Z513;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 6;sim;
+pltc;transfusao_sanguinea;procedimento;0306020068,0306020076,0306020084,0306020092,0306020106,0306020114,0306020122,0306020130,0306020149;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 6;sim;"Nota do CSV original: somar SP_QTD_ATO por AIH para hemácias; outros hemocomponentes não entram na contagem de 5 unidades; regra do piloto, não do Quadro 1. Prefixo 030602 do piloto substituído pela lista explícita do artigo"
+pltc;acesso_venoso_central;cid;;;Correa 2023 Quadro 1 p. 7;sim;Sem código informado no Quadro 1
+pltc;acesso_venoso_central;procedimento;;;Correa 2023 Quadro 1 p. 7;sim;Sem código informado no Quadro 1
+pltc;histerectomia;cid;O822;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 7;sim;
+pltc;histerectomia;procedimento;0411020030,0409060100,0409060127,0409060135,0416060110;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 7;sim;
+pltc;admissao_uti;cid;;;Correa 2023 Quadro 1 p. 7;sim;Sem código informado no Quadro 1
+pltc;admissao_uti;procedimento;0802010083,0802010091,0802010105;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 7;sim;"Nota do CSV original: diárias de UTI no SP; comparar com UTI_MES_TO > 0 no RD"
+pltc;internacao_prolongada;cid;;;Correa 2023 Quadro 1 p. 7;sim;Sem código informado no Quadro 1 | Critério: > 7 dias pós-parto
+pltc;internacao_prolongada;procedimento;;;Correa 2023 Quadro 1 p. 7;sim;Sem código informado no Quadro 1 | Critério: > 7 dias pós-parto
+pltc;intubacao_nao_anestesica;cid;O296,O747,O896;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 7;sim;
+pltc;intubacao_nao_anestesica;procedimento;;;Correa 2023 Quadro 1 p. 7;sim;Sem código informado no Quadro 1
+pltc;retorno_sala_operatoria;cid;Z489;DIAG_PRINC e DIAGSEC1-9;Correa 2023 Quadro 1 p. 7;sim;
+pltc;retorno_sala_operatoria;procedimento;;;Correa 2023 Quadro 1 p. 7;sim;Sem código informado no Quadro 1
+pltc;intervencao_cirurgica;cid;;;Correa 2023 Quadro 1 p. 7;sim;Sem código informado no Quadro 1
+pltc;intervencao_cirurgica;procedimento;0415010012,0407040161;SP_ATOPROF e PROC_REA;Correa 2023 Quadro 1 p. 7;sim;
+uti;uti_rd;campo;UTI_MES_TO > 0;RD;nosso;nao;comparar com a diaria do SP
