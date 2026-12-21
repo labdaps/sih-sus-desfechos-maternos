@@ -9,4 +9,4 @@ Resultados agregados do notebook [`notebooks/predicao/05_desempenho_contribuicao
 | `shap_importancia.csv` | média ponderada do valor SHAP absoluto e proporção de cada variável, nos dois modelos |
 | `figura_calibracao.png`, `figura_shap.png`, `metricas.json` | gravados pelo 05 |
 
-As três tabelas desta versão foram transcritas da execução de referência da equipe (gradient boosting, desfecho óbito), no formato que o notebook 05 grava. A execução dos notebooks deste repositório substitui as tabelas e acrescenta as figuras e o `metricas.json`.
+As três tabelas desta versão foram transcritas da execução de referência da equipe (gradient boosting, desfecho óbito), no formato que o notebook 05 grava. O número de variáveis já desconta a idade ao quadrado, retirada do 04 porque nenhuma árvore a usava (contribuição SHAP igual a zero). A execução dos notebooks deste repositório substitui as tabelas e acrescenta as figuras e o `metricas.json`.

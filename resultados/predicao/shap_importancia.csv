@@ -1,5 +1,5 @@
 modelo,rotulo,media_abs_shap,proporcao_%
-Mulher e estabelecimento,Idade (termos linear e quadrático),0.2359,19.1
+Mulher e estabelecimento,Idade,0.2359,19.1
 Mulher e estabelecimento,Registro de UTI no estabelecimento (ano anterior),0.2207,17.8
 Mulher e estabelecimento,Distância entre residência e internação,0.1612,13.0
 Mulher e estabelecimento,Volume de partos do estabelecimento (ano anterior),0.1568,12.7
@@ -18,7 +18,7 @@ Mulher e estabelecimento,Estabelecimento sem registro no ano anterior,0.0,0.0
 Todos os campos da AIH,Dias de permanência,0.3714,24.5
 Todos os campos da AIH,UF do estabelecimento,0.182,12.0
 Todos os campos da AIH,Volume de partos do estabelecimento (ano anterior),0.1391,9.2
-Todos os campos da AIH,Idade (termos linear e quadrático),0.1349,8.9
+Todos os campos da AIH,Idade,0.1349,8.9
 Todos os campos da AIH,Natureza jurídica do estabelecimento,0.1285,8.5
 Todos os campos da AIH,Grupo do diagnóstico principal,0.1219,8.0
 Todos os campos da AIH,Procedimento realizado,0.0997,6.6
