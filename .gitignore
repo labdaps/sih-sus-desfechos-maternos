@@ -5,6 +5,9 @@ dados/
 *.parquet
 *.csv.gz
 *.zip
+# modelos ajustados e arquivos temporários da predição
+*.joblib
+duckdb_tmp/
 
 # credenciais e ambiente
 .env

@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Se usar este código ou estes resultados, cite-os como abaixo."
 title: "Adequação do Sistema de Informações Hospitalares do Sistema Único de Saúde à análise e à predição de desfechos maternos: avaliação da qualidade dos dados nas internações para o parto, Brasil, 2015-2025"
 type: software
+version: "1.1"
 authors:
   - given-names: Marcela Quaresma
     family-names: Soares

@@ -31,8 +31,11 @@ Os microdados não são redistribuídos. O repositório contém apenas código e
 | [`notebooks/campos_02_analises_complementares.ipynb`](notebooks/campos_02_analises_complementares.ipynb) | Campos sobre a mulher e laqueadura tubária; diagnóstico secundário e near miss por estabelecimento; óbito materno no SIH-SUS e no SIM por unidade da federação; raça/cor antes e depois da eliminação do código "sem informação" | Seções de resultados e discussão |
 | [`notebooks/near_miss/01_extracao_rd_sp_healthbr.ipynb`](notebooks/near_miss/01_extracao_rd_sp_healthbr.ipynb) | Extração dos arquivos RD e SP do SIH-SUS do healthbr-data, por competência e UF, e da tabela SIGTAP de cada ano | Etapa anterior à Figura 1A |
 | [`notebooks/near_miss/02_desfecho_rotulos_por_aih.ipynb`](notebooks/near_miss/02_desfecho_rotulos_por_aih.ipynb) | Rótulos de near miss materno e de condição potencialmente ameaçadora da vida (PLTC) por AIH, com a via de cada critério | Etapa anterior à Figura 1A |
+| [`notebooks/predicao/03_coorte_amostra.ipynb`](notebooks/predicao/03_coorte_amostra.ipynb) | Coorte de internações para o parto, rótulos do near miss por AIH, amostra caso-controle aninhada com pesos e histórico anual dos estabelecimentos | Métodos (predição) |
+| [`notebooks/predicao/04_preditores_modelo.ipynb`](notebooks/predicao/04_preditores_modelo.ipynb) | Variáveis derivadas, níveis de informação (admissão e encerramento), exclusões justificadas, ajuste do gradient boosting e predição nos anos de teste | Métodos (predição) |
+| [`notebooks/predicao/05_desempenho_contribuicao.ipynb`](notebooks/predicao/05_desempenho_contribuicao.ipynb) | AUC com IC95%, vazamento de informação, calibração, AUC dentro do estabelecimento e valores SHAP do modelo de admissão | Tabelas e figuras de predição |
 | [`criterios/codigos_morbidade_materna_revisado_nakamura.csv`](criterios/codigos_morbidade_materna_revisado_nakamura.csv) | Planilha de critérios (CID e procedimentos), a partir de Nakamura-Pereira et al. (2013) e Correa et al. (2023) | |
-| [`resultados/`](resultados/) | Tabelas produzidas pelos notebooks (CSV), com dados agregados | |
+| [`resultados/`](resultados/) | Tabelas produzidas pelos notebooks (CSV), com dados agregados; os da predição ficam em [`resultados/predicao/`](resultados/predicao/) | |
 | [`scripts/executar_notebook.py`](scripts/executar_notebook.py) | Executa um notebook fora do Colab e grava as saídas no próprio arquivo | |
 
 ### Definição do near miss
@@ -42,15 +45,35 @@ A análise de near miss de `campos_02` usa os rótulos por AIH da definição co
 1. `01_extracao_rd_sp_healthbr` baixa do healthbr-data os arquivos RD e SP das 27 UF, de 2015 a 2025, e a tabela SIGTAP. Requer as credenciais de acesso ao healthbr-data nos segredos do Colab (`HEALTHBR_KEY_ID` e `HEALTHBR_SECRET`).
 2. `02_desfecho_rotulos_por_aih` aplica a planilha de [`criterios/`](criterios/) aos diagnósticos do RD e aos procedimentos do SP e grava uma linha por AIH em `por_aih/`. A planilha deve ser copiada para a pasta `criterios/` da saída do notebook 01 no Google Drive. A versão usada no artigo tem SHA-256 começando por `f0b9861ddc64`, valor que o notebook grava em `config_rotulos.json`. A execução de referência resultou em 25.993.928 AIH obstétricas com registro no SP e 401.785 AIH com near miss.
 
-Os rótulos cobrem o Brasil inteiro (as 27 unidades da federação, de 2015 a 2025). `campos_02` não refaz a definição: lê os rótulos da pasta `por_aih/` no Google Drive ou, fora do Colab, de `dados/rotulos_sp.parquet`. Os rótulos e os microdados não estão no repositório. Os notebooks de `near_miss/` citam um notebook 03 (coorte e amostra para a predição), que pertence a outro estudo e não faz parte deste repositório.
+Os rótulos cobrem o Brasil inteiro (as 27 unidades da federação, de 2015 a 2025). `campos_02` não refaz a definição: lê os rótulos da pasta `por_aih/` no Google Drive ou, fora do Colab, de `dados/rotulos_sp.parquet`. Os rótulos e os microdados não estão no repositório. Os mesmos rótulos são lidos pelo notebook `predicao/03`.
+
+### Predição
+
+A predição avalia se o SIH-SUS sustenta um modelo de risco de óbito hospitalar na internação para o parto, e quanto do desempenho depende de informação que só existe quando a AIH é encerrada.
+
+- **Desenho.** Coorte das internações para o parto de mulheres de 10 a 49 anos, de 2015 a 2025 (a mesma população dos demais notebooks). Como o desfecho é raro e a coorte tem cerca de 20 milhões de internações, usa-se uma amostra caso-controle aninhada: todos os casos do desfecho composto (near miss pela definição `def_nm_sem_dxprinc_sem_uti` ou óbito) e uma fração única de 5,802% dos demais, com pesos (1 para os casos e o inverso da fração para os controles) que levam as estimativas à escala da coorte.
+- **Desfecho modelado.** Óbito hospitalar. O desfecho composto orienta apenas a amostragem.
+- **Níveis de informação.** O **modelo de admissão** (nível 0) usa só o que é conhecido na chegada ao hospital: idade, residência, características do estabelecimento no ano anterior, distância, dia da semana e mês. O **modelo de encerramento** (nível 4) acrescenta todos os campos da AIH encerrada, inclusive diagnóstico principal, procedimento realizado, UTI e permanência. O nível 4 não é um modelo para uso: a diferença entre os dois mede o vazamento de informação.
+- **Validação temporal.** Ajuste de 2015 a 2022, avaliação de 2023 a 2025.
+- **Algoritmo.** Gradient boosting por histograma (`HistGradientBoostingClassifier`), com hiperparâmetros fixos e declarados, ajustado com os pesos de amostragem.
+- **Medidas.** AUC ponderada com IC95% por *bootstrap* estratificado (300 reamostragens), calibração (O/E, intercepto e inclinação), AUC dentro do estabelecimento com *bootstrap* de estabelecimentos (1.000 reamostragens) e valores SHAP do modelo de admissão.
+- **Variáveis excluídas.** Raça/cor não entra no modelo, porque o campo deixou de admitir "sem informação" em 2023 e seu registro no teste não é comparável ao do treino. A exclusão não torna o modelo neutro: variáveis como a UF e as características do estabelecimento podem transmitir parte da desigualdade racial na mortalidade materna, e a equidade das predições por raça/cor não pôde ser avaliada. Também ficam fora os códigos de estabelecimento e de município, o ano e os rótulos de near miss, que são desfecho.
+- **O que não foi feito.** Não houve busca de hiperparâmetros. A análise completa da equipe incluiu regressão logística, níveis intermediários, benefício líquido, análises de sensibilidade e recalibração, que não são reportados no artigo e não estão neste repositório.
 
 ## Execução
+
+Ordem dos notebooks:
+
+1. `campos_01_completude` → `campos_02_analises_complementares`;
+2. `near_miss/01_extracao_rd_sp_healthbr` → `near_miss/02_desfecho_rotulos_por_aih` → `predicao/03_coorte_amostra` → `predicao/04_preditores_modelo` → `predicao/05_desempenho_contribuicao`.
+
+`campos_02` depende também dos rótulos do `near_miss/02`. Cada notebook termina com uma conferência que compara os números com os da execução de referência e avisa quando diferem, sem interromper a execução.
 
 **No Google Colab** (ambiente para o qual os notebooks foram escritos):
 
 1. Cadastre as credenciais da PCDaS nos segredos do Colab, com os nomes `PCDAS_USER` e `PCDAS_PWD`.
 2. Ajuste, na célula de configuração, a pasta do Google Drive em que os resultados serão gravados.
-3. Execute `campos_01_completude.ipynb` e, em seguida, `campos_02_analises_complementares.ipynb`.
+3. Execute os notebooks na ordem acima.
 
 **No computador:**
 
@@ -60,13 +83,19 @@ export PCDAS_USER=...   # no PowerShell: $env:PCDAS_USER = "..."
 export PCDAS_PWD=...
 python scripts/executar_notebook.py notebooks/campos_01_completude.ipynb
 python scripts/executar_notebook.py notebooks/campos_02_analises_complementares.ipynb
+# predição: dados intermediários em PASTA_PREDICAO (padrão dados/predicao/), fora do repositório
+export PASTA_PREDICAO=dados/predicao   # opcional
+export MORBIDADE_NM=dados/sih_sp_manejo/morbidade_nakamura   # saída do near_miss/02
+python scripts/executar_notebook.py notebooks/predicao/03_coorte_amostra.ipynb
+python scripts/executar_notebook.py notebooks/predicao/04_preditores_modelo.ipynb
+python scripts/executar_notebook.py notebooks/predicao/05_desempenho_contribuicao.ipynb
 ```
 
-Os resultados são gravados em `resultados/`. O notebook 01 faz cerca de 5 mil consultas à PCDaS e leva de 2 a 3 horas.
+Os resultados são gravados em `resultados/`. O notebook 01 faz cerca de 5 mil consultas à PCDaS e leva de 2 a 3 horas. Na predição, a extração do 03 leva algumas horas, e o cálculo dos valores SHAP no 05, cerca de 40 minutos. Os arquivos intermediários da predição (amostra, preditores, predições por internação e modelos ajustados) contêm dados por internação e não vão para o repositório; só os resultados agregados do 05 são gravados em `resultados/predicao/`.
 
 O índice da PCDaS é atualizado à medida que novas competências são processadas. Por isso, cada execução grava, junto com os resultados, a data e a hora da extração e a versão do Elasticsearch. Os anos mais recentes podem aumentar em execuções posteriores, porque AIH de competências recentes continuam a ser incorporadas.
 
-Dependências: Python 3, `pandas`, `numpy`, `pyarrow` e `elasticsearch==7.16` (ver [`requirements.txt`](requirements.txt)).
+Dependências: Python 3, `pandas`, `numpy`, `pyarrow` e `elasticsearch==7.16`; na predição, também `duckdb`, `scikit-learn==1.6.1`, `shap==0.54.1`, `joblib` e `matplotlib` (ver [`requirements.txt`](requirements.txt)). A versão do scikit-learn é fixada porque outra versão pode alterar o ajuste do gradient boosting.
 
 ## Normas pertinentes
 
