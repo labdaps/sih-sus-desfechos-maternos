@@ -111,13 +111,13 @@ As limitações do SIH-SUS para análises epidemiológicas, com a norma de orige
 
 Até a publicação do artigo, cite o repositório:
 
-> Soares MQ, Reami ER, Souza LGA, Chiavegatto Filho ADP. sih-sus-desfechos-maternos [código]. Zenodo; 2026. https://doi.org/10.5281/zenodo.25398397
+> Soares MQ, Reami ER, Souza LGA, Machado RCG, Chiavegatto Filho ADP. sih-sus-desfechos-maternos [código]. Zenodo; 2026. https://doi.org/10.5281/zenodo.25398397
 
 Os metadados de citação estão em [`CITATION.cff`](CITATION.cff).
 
 ## Autoria e financiamento
 
-Marcela Quaresma Soares, Elderclei Regis Reami, Letícia Gabrielle de Assis Souza e Alexandre Dias Porto Chiavegatto Filho. Laboratório de Big Data e Análise Preditiva em Saúde (LABDAPS), Faculdade de Saúde Pública da Universidade de São Paulo.
+Marcela Quaresma Soares, Elderclei Regis Reami, Letícia Gabrielle de Assis Souza, Rafaela Cristina Gomes Machado e Alexandre Dias Porto Chiavegatto Filho. Laboratório de Big Data e Análise Preditiva em Saúde (LABDAPS), Faculdade de Saúde Pública da Universidade de São Paulo.
 
 Marcela Quaresma Soares recebe bolsa de pós-doutorado da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), processo nº 2024/07552-3.
 
