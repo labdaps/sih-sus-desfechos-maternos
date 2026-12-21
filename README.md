@@ -44,6 +44,22 @@ A análise de near miss de `campos_02` usa os rótulos por AIH da definição co
 
 Os rótulos cobrem o Brasil inteiro (as 27 unidades da federação, de 2015 a 2025). `campos_02` não refaz a definição: lê os rótulos da pasta `por_aih/` no Google Drive ou, fora do Colab, de `dados/rotulos_sp.parquet`. Os rótulos e os microdados não estão no repositório. Os notebooks de `near_miss/` citam um notebook 03 (coorte e amostra para a predição), que pertence a outro estudo e não faz parte deste repositório.
 
+### Predição: importância das variáveis
+
+Os modelos de predição (*gradient boosting*) foram ajustados em níveis de informação crescentes. A importância de cada variável foi medida por valores SHAP, calculados com o explicador por permutação numa amostra de 3.000 internações do conjunto de teste e ponderados para representar a coorte de teste. O notebook confere que, em cada internação, a soma dos valores SHAP reproduz o logito predito. Aqui estão os resultados para o desfecho composto (`def_nm_sem_dxprinc_sem_uti` ou óbito) e para o óbito, em dois níveis: o de admissão (nível 0) e o com todas as informações da AIH (nível 4).
+
+| Caminho | Conteúdo |
+| --- | --- |
+| [`notebooks/predicao/11_modelos_contribuicao_shap.ipynb`](notebooks/predicao/11_modelos_contribuicao_shap.ipynb) | Cálculo dos valores SHAP e da tabela e da figura (lê os modelos ajustados nas etapas anteriores da predição, que não fazem parte deste repositório) |
+| [`resultados/shap_importancia_rotulada.csv`](resultados/shap_importancia_rotulada.csv) | Média do valor SHAP absoluto e proporção (%) de cada variável, por desfecho e nível |
+| [`resultados/figura_shap_barras.png`](resultados/figura_shap_barras.png) | Dez variáveis de maior contribuição em cada nível, desfecho composto e óbito lado a lado |
+
+![Importância das variáveis (SHAP)](resultados/figura_shap_barras.png)
+
+- **No nível de admissão**, as características do estabelecimento predominam. Para o desfecho composto, a UF do estabelecimento responde por 25,7% e o registro de UTI no estabelecimento por 19,4%. Para o óbito, a idade (19,1%) e o registro de UTI (17,8%) vêm primeiro.
+- **No nível 4**, os dias de permanência (18,0% no composto, 24,5% no óbito) e a UF do estabelecimento lideram. Essas variáveis registram o que aconteceu depois da admissão, de modo que a contribuição delas reflete informação do encerramento da internação, e não risco na admissão.
+- SHAP descreve o modelo, não causas. A contribuição alta de características do estabelecimento indica que o modelo distingue serviços, e não necessariamente o risco de cada mulher.
+
 ## Execução
 
 **No Google Colab** (ambiente para o qual os notebooks foram escritos):

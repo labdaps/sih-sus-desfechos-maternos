@@ -1,0 +1,81 @@
+desfecho,nivel,rotulo,media_abs_shap,proporcao_%
+composto,0 admissao,UF do estabelecimento,0.456472552226464,25.7
+composto,0 admissao,Registro de UTI no estabelecimento (ano anterior),0.343434164874874,19.4
+composto,0 admissao,Idade (termos linear e quadrático),0.1832016769225656,10.3
+composto,0 admissao,Volume de partos do estabelecimento (ano anterior),0.1528312833814224,8.6
+composto,0 admissao,Natureza jurídica do estabelecimento,0.1512020298336928,8.5
+composto,0 admissao,Distância entre residência e internação,0.1455937493915757,8.2
+composto,0 admissao,UF de residência,0.1262605795473725,7.1
+composto,0 admissao,Estabelecimento em capital,0.1003102075268971,5.7
+composto,0 admissao,Gestão do estabelecimento,0.0531694863123285,3.0
+composto,0 admissao,Dia da semana da internação,0.0200025024484973,1.1
+composto,0 admissao,Mês da internação,0.0187547216791836,1.1
+composto,0 admissao,Residência em faixa de fronteira,0.0100947707561882,0.6
+composto,0 admissao,Internação no município de residência,0.0052864595587363,0.3
+composto,0 admissao,Residência em capital,0.0057203403848924,0.3
+composto,0 admissao,Residência na Amazônia Legal,0.0015241735794385,0.1
+composto,0 admissao,Estabelecimento sem registro no ano anterior,3.3092719401990016e-06,0.0
+composto,4 uti,UF do estabelecimento,0.5002332953584011,22.2
+composto,4 uti,Dias de permanência,0.4043587337464623,18.0
+composto,4 uti,Procedimento realizado,0.3137545155129401,13.9
+composto,4 uti,Procedimento solicitado,0.1409802289069667,6.3
+composto,4 uti,Volume de partos do estabelecimento (ano anterior),0.1261969085369298,5.6
+composto,4 uti,UF de residência,0.1023824329960691,4.5
+composto,4 uti,Natureza jurídica do estabelecimento,0.0948142333961411,4.2
+composto,4 uti,Idade (termos linear e quadrático),0.0924701161791151,4.1
+composto,4 uti,Registro de UTI no estabelecimento (ano anterior),0.0895558202542448,4.0
+composto,4 uti,Grupo do diagnóstico principal,0.0821191569792236,3.6
+composto,4 uti,Distância entre residência e internação,0.0759893098630963,3.4
+composto,4 uti,Passagem por UTI,0.053378470390529,2.4
+composto,4 uti,Gestão do estabelecimento,0.0482554037153834,2.1
+composto,4 uti,Dia da semana da internação,0.032869675245852,1.5
+composto,4 uti,Mês da internação,0.0197044494849502,0.9
+composto,4 uti,Especialidade do leito,0.0170056603652574,0.8
+composto,4 uti,Estabelecimento em capital,0.0173521370117248,0.8
+composto,4 uti,Caráter da internação,0.0161533411937218,0.7
+composto,4 uti,Residência em capital,0.0102923042559606,0.5
+composto,4 uti,Residência em faixa de fronteira,0.0085583459436114,0.4
+composto,4 uti,Capítulo do diagnóstico principal,0.0023642072030624,0.1
+composto,4 uti,Internação no município de residência,0.001662163525478,0.1
+composto,4 uti,Residência na Amazônia Legal,0.0012662551683066,0.1
+composto,4 uti,Estabelecimento sem registro no ano anterior,1.5432305619530354e-06,0.0
+obito,0 admissao,Idade (termos linear e quadrático),0.2359023075287649,19.1
+obito,0 admissao,Registro de UTI no estabelecimento (ano anterior),0.2207047567291801,17.8
+obito,0 admissao,Distância entre residência e internação,0.1611590416945758,13.0
+obito,0 admissao,Volume de partos do estabelecimento (ano anterior),0.1567634490905487,12.7
+obito,0 admissao,Natureza jurídica do estabelecimento,0.1261702980583773,10.2
+obito,0 admissao,UF de residência,0.1143422209151127,9.2
+obito,0 admissao,UF do estabelecimento,0.1099607565684401,8.9
+obito,0 admissao,Dia da semana da internação,0.0426025365079527,3.4
+obito,0 admissao,Mês da internação,0.0306229146950827,2.5
+obito,0 admissao,Gestão do estabelecimento,0.0172123585105682,1.4
+obito,0 admissao,Residência em faixa de fronteira,0.0104662363695578,0.8
+obito,0 admissao,Estabelecimento em capital,0.0064005507096898,0.5
+obito,0 admissao,Residência em capital,0.0025278204547367,0.2
+obito,0 admissao,Residência na Amazônia Legal,0.0025569033384709,0.2
+obito,0 admissao,Estabelecimento sem registro no ano anterior,2.708898733582569e-07,0.0
+obito,0 admissao,Internação no município de residência,0.0002650997776095,0.0
+obito,4 uti,Dias de permanência,0.3713769877506451,24.5
+obito,4 uti,UF do estabelecimento,0.1819519937041923,12.0
+obito,4 uti,Volume de partos do estabelecimento (ano anterior),0.1390752840827036,9.2
+obito,4 uti,Idade (termos linear e quadrático),0.1349213860016848,8.9
+obito,4 uti,Natureza jurídica do estabelecimento,0.1284937318287972,8.5
+obito,4 uti,Grupo do diagnóstico principal,0.1218685781591157,8.0
+obito,4 uti,Procedimento realizado,0.0996986919119997,6.6
+obito,4 uti,UF de residência,0.0878906815003329,5.8
+obito,4 uti,Passagem por UTI,0.0634804846757671,4.2
+obito,4 uti,Distância entre residência e internação,0.0595987558298552,3.9
+obito,4 uti,Procedimento solicitado,0.0302378526504523,2.0
+obito,4 uti,Dia da semana da internação,0.0226522451886648,1.5
+obito,4 uti,Mês da internação,0.0146335820550263,1.0
+obito,4 uti,Estabelecimento em capital,0.0136367484038442,0.9
+obito,4 uti,Especialidade do leito,0.0100511507557492,0.7
+obito,4 uti,Caráter da internação,0.0088154709003825,0.6
+obito,4 uti,Residência em capital,0.0072037849370063,0.5
+obito,4 uti,Capítulo do diagnóstico principal,0.0058333901522538,0.4
+obito,4 uti,Gestão do estabelecimento,0.0036030432195107,0.2
+obito,4 uti,Internação no município de residência,0.0035487546402477,0.2
+obito,4 uti,Registro de UTI no estabelecimento (ano anterior),0.0031967575936336,0.2
+obito,4 uti,Residência em faixa de fronteira,0.0011784851916328,0.1
+obito,4 uti,Residência na Amazônia Legal,0.0012990625606803,0.1
+obito,4 uti,Estabelecimento sem registro no ano anterior,7.298647051484418e-05,0.0
