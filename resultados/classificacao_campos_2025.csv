@@ -63,8 +63,8 @@ INSTRU,Condicional,esterilização cirúrgica,90.5
 CID_NOTIF,Condicional,esterilização cirúrgica,90.5
 CONTRACEP1,Condicional,esterilização cirúrgica,90.5
 CONTRACEP2,Condicional,esterilização cirúrgica,91.8
-GESTRISCO,Sem informação,,97.5
-INSC_PN,Sem informação,,79.7
+GESTRISCO,Pouco informativo,,97.5
+INSC_PN,Pouco informativo,,79.7
 SEQ_AIH5,Desativado,,100.0
 CBOR,Desativado,,100.0
 CNAER,Desativado,,100.0
@@ -94,16 +94,16 @@ VAL_SH_GES,Informativo,,0.0
 VAL_SP_GES,Informativo,,0.0
 VAL_UCI,Desativado,,0.0
 MARCA_UCI,Desativado,,0.0
-FONTE_ORC,Sem informação,,100.0
-DIAGSEC1,Sem informação,,87.3
-DIAGSEC2,Sem informação,,97.4
-DIAGSEC3,Sem informação,,99.0
-DIAGSEC4,Sem informação,,99.6
-DIAGSEC5,Sem informação,,99.8
-DIAGSEC6,Sem informação,,99.9
-DIAGSEC7,Sem informação,,100.0
-DIAGSEC8,Sem informação,,100.0
-DIAGSEC9,Sem informação,,100.0
+FONTE_ORC,Pouco informativo,,100.0
+DIAGSEC1,Pouco informativo,,87.3
+DIAGSEC2,Pouco informativo,,97.4
+DIAGSEC3,Pouco informativo,,99.0
+DIAGSEC4,Pouco informativo,,99.6
+DIAGSEC5,Pouco informativo,,99.8
+DIAGSEC6,Pouco informativo,,99.9
+DIAGSEC7,Pouco informativo,,100.0
+DIAGSEC8,Pouco informativo,,100.0
+DIAGSEC9,Pouco informativo,,100.0
 TPDISEC1,Condicional,diagnóstico secundário 1 registrado,87.3
 TPDISEC2,Condicional,diagnóstico secundário 2 registrado,97.4
 TPDISEC3,Condicional,diagnóstico secundário 3 registrado,99.0
