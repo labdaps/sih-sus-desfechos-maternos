@@ -1,0 +1,41 @@
+modelo,rotulo,media_abs_shap,proporcao_%
+Mulher e estabelecimento,Idade (termos linear e quadrático),0.2359,19.1
+Mulher e estabelecimento,Registro de UTI no estabelecimento (ano anterior),0.2207,17.8
+Mulher e estabelecimento,Distância entre residência e internação,0.1612,13.0
+Mulher e estabelecimento,Volume de partos do estabelecimento (ano anterior),0.1568,12.7
+Mulher e estabelecimento,Natureza jurídica do estabelecimento,0.1262,10.2
+Mulher e estabelecimento,UF de residência,0.1143,9.2
+Mulher e estabelecimento,UF do estabelecimento,0.11,8.9
+Mulher e estabelecimento,Dia da semana da internação,0.0426,3.4
+Mulher e estabelecimento,Mês da internação,0.0306,2.5
+Mulher e estabelecimento,Gestão do estabelecimento,0.0172,1.4
+Mulher e estabelecimento,Residência em faixa de fronteira,0.0105,0.8
+Mulher e estabelecimento,Estabelecimento em capital,0.0064,0.5
+Mulher e estabelecimento,Residência na Amazônia Legal,0.0026,0.2
+Mulher e estabelecimento,Residência em capital,0.0025,0.2
+Mulher e estabelecimento,Internação no município de residência,0.0003,0.0
+Mulher e estabelecimento,Estabelecimento sem registro no ano anterior,0.0,0.0
+Todos os campos da AIH,Dias de permanência,0.3714,24.5
+Todos os campos da AIH,UF do estabelecimento,0.182,12.0
+Todos os campos da AIH,Volume de partos do estabelecimento (ano anterior),0.1391,9.2
+Todos os campos da AIH,Idade (termos linear e quadrático),0.1349,8.9
+Todos os campos da AIH,Natureza jurídica do estabelecimento,0.1285,8.5
+Todos os campos da AIH,Grupo do diagnóstico principal,0.1219,8.0
+Todos os campos da AIH,Procedimento realizado,0.0997,6.6
+Todos os campos da AIH,UF de residência,0.0879,5.8
+Todos os campos da AIH,Passagem por UTI,0.0635,4.2
+Todos os campos da AIH,Distância entre residência e internação,0.0596,3.9
+Todos os campos da AIH,Procedimento solicitado,0.0302,2.0
+Todos os campos da AIH,Dia da semana da internação,0.0227,1.5
+Todos os campos da AIH,Mês da internação,0.0146,1.0
+Todos os campos da AIH,Estabelecimento em capital,0.0136,0.9
+Todos os campos da AIH,Especialidade do leito,0.0101,0.7
+Todos os campos da AIH,Caráter da internação,0.0088,0.6
+Todos os campos da AIH,Residência em capital,0.0072,0.5
+Todos os campos da AIH,Capítulo do diagnóstico principal,0.0058,0.4
+Todos os campos da AIH,Gestão do estabelecimento,0.0036,0.2
+Todos os campos da AIH,Internação no município de residência,0.0035,0.2
+Todos os campos da AIH,Registro de UTI no estabelecimento (ano anterior),0.0032,0.2
+Todos os campos da AIH,Residência na Amazônia Legal,0.0013,0.1
+Todos os campos da AIH,Residência em faixa de fronteira,0.0012,0.1
+Todos os campos da AIH,Estabelecimento sem registro no ano anterior,0.0001,0.0

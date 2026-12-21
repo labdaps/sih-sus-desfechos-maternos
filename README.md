@@ -32,8 +32,8 @@ Os microdados não são redistribuídos. O repositório contém apenas código e
 | [`notebooks/near_miss/01_extracao_rd_sp_healthbr.ipynb`](notebooks/near_miss/01_extracao_rd_sp_healthbr.ipynb) | Extração dos arquivos RD e SP do SIH-SUS do healthbr-data, por competência e UF, e da tabela SIGTAP de cada ano | Etapa anterior à Figura 1A |
 | [`notebooks/near_miss/02_desfecho_rotulos_por_aih.ipynb`](notebooks/near_miss/02_desfecho_rotulos_por_aih.ipynb) | Rótulos de near miss materno e de condição potencialmente ameaçadora da vida (PLTC) por AIH, com a via de cada critério | Etapa anterior à Figura 1A |
 | [`notebooks/predicao/03_coorte_amostra.ipynb`](notebooks/predicao/03_coorte_amostra.ipynb) | Coorte de internações para o parto, rótulos do near miss por AIH, amostra caso-controle aninhada com pesos e histórico anual dos estabelecimentos | Métodos (predição) |
-| [`notebooks/predicao/04_preditores_modelo.ipynb`](notebooks/predicao/04_preditores_modelo.ipynb) | Variáveis derivadas, níveis de informação (admissão e encerramento), exclusões justificadas, ajuste do gradient boosting e predição nos anos de teste | Métodos (predição) |
-| [`notebooks/predicao/05_desempenho_contribuicao.ipynb`](notebooks/predicao/05_desempenho_contribuicao.ipynb) | AUC com IC95%, vazamento de informação, calibração, AUC dentro do estabelecimento e valores SHAP do modelo de admissão | Tabelas e figuras de predição |
+| [`notebooks/predicao/04_preditores_modelo.ipynb`](notebooks/predicao/04_preditores_modelo.ipynb) | Variáveis derivadas, conjuntos de variáveis (Mulher e estabelecimento; Todos os campos da AIH), exclusões justificadas, ajuste do gradient boosting e predição nos anos de teste | Métodos (predição) |
+| [`notebooks/predicao/05_desempenho_contribuicao.ipynb`](notebooks/predicao/05_desempenho_contribuicao.ipynb) | AUC com IC95%, diferença de AUC, calibração, AUC dentro do estabelecimento e valores SHAP dos dois modelos | Tabelas e figuras de predição |
 | [`criterios/codigos_morbidade_materna_revisado_nakamura.csv`](criterios/codigos_morbidade_materna_revisado_nakamura.csv) | Planilha de critérios (CID e procedimentos), a partir de Nakamura-Pereira et al. (2013) e Correa et al. (2023) | |
 | [`resultados/`](resultados/) | Tabelas produzidas pelos notebooks (CSV), com dados agregados; os da predição ficam em [`resultados/predicao/`](resultados/predicao/) | |
 | [`scripts/executar_notebook.py`](scripts/executar_notebook.py) | Executa um notebook fora do Colab e grava as saídas no próprio arquivo | |
@@ -49,16 +49,20 @@ Os rótulos cobrem o Brasil inteiro (as 27 unidades da federação, de 2015 a 20
 
 ### Predição
 
-A predição avalia se o SIH-SUS sustenta um modelo de risco de óbito hospitalar na internação para o parto, e quanto do desempenho depende de informação que só existe quando a AIH é encerrada.
+A predição avalia se o SIH-SUS sustenta um modelo de probabilidade de óbito hospitalar na internação para o parto, e quanto do desempenho de um modelo depende de campos da AIH que podem ser consequência da própria gravidade.
 
 - **Desenho.** Coorte das internações para o parto de mulheres de 10 a 49 anos, de 2015 a 2025 (a mesma população dos demais notebooks). Como o desfecho é raro e a coorte tem cerca de 20 milhões de internações, usa-se uma amostra caso-controle aninhada: todos os casos do desfecho composto (near miss pela definição `def_nm_sem_dxprinc_sem_uti` ou óbito) e uma fração única de 5,802% dos demais, com pesos (1 para os casos e o inverso da fração para os controles) que levam as estimativas à escala da coorte.
 - **Desfecho modelado.** Óbito hospitalar. O desfecho composto orienta apenas a amostragem.
-- **Níveis de informação.** O **modelo de admissão** (nível 0) usa só o que é conhecido na chegada ao hospital: idade, residência, características do estabelecimento no ano anterior, distância, dia da semana e mês. O **modelo de encerramento** (nível 4) acrescenta todos os campos da AIH encerrada, inclusive diagnóstico principal, procedimento realizado, UTI e permanência. O nível 4 não é um modelo para uso: a diferença entre os dois mede o vazamento de informação.
+- **Conjuntos de variáveis.** Dois modelos, que diferem apenas nos preditores:
+  - **Mulher e estabelecimento** (`mulher_estabelecimento`): idade, local de residência, distância até o hospital, características do estabelecimento no ano anterior, dia da semana e mês;
+  - **Todos os campos da AIH** (`todos_campos_aih`): os anteriores, mais caráter da internação, leito, procedimento solicitado, diagnóstico principal, procedimento realizado, UTI e dias de permanência.
+
+  Os conjuntos são definidos pelo conteúdo dos campos; a razão da escolha está no notebook `predicao/04`. O segundo conjunto inclui campos, como UTI e permanência, que podem ser consequência da gravidade; sua AUC maior não significa que o modelo sirva para predizer, e ele não é um modelo para uso.
 - **Validação temporal.** Ajuste de 2015 a 2022, avaliação de 2023 a 2025.
 - **Algoritmo.** Gradient boosting por histograma (`HistGradientBoostingClassifier`), com hiperparâmetros fixos e declarados, ajustado com os pesos de amostragem.
-- **Medidas.** AUC ponderada com IC95% por *bootstrap* estratificado (300 reamostragens), calibração (O/E, intercepto e inclinação), AUC dentro do estabelecimento com *bootstrap* de estabelecimentos (1.000 reamostragens) e valores SHAP do modelo de admissão.
-- **Variáveis excluídas.** Raça/cor não entra no modelo, porque o campo deixou de admitir "sem informação" em 2023 e seu registro no teste não é comparável ao do treino. A exclusão não torna o modelo neutro: variáveis como a UF e as características do estabelecimento podem transmitir parte da desigualdade racial na mortalidade materna, e a equidade das predições por raça/cor não pôde ser avaliada. Também ficam fora os códigos de estabelecimento e de município, o ano e os rótulos de near miss, que são desfecho.
-- **O que não foi feito.** Não houve busca de hiperparâmetros. A análise completa da equipe incluiu regressão logística, níveis intermediários, benefício líquido, análises de sensibilidade e recalibração, que não são reportados no artigo e não estão neste repositório.
+- **Medidas.** AUC ponderada com IC95% por *bootstrap* estratificado por ano × caso (300 reamostragens), diferença de AUC entre os modelos, calibração (O/E, intercepto e inclinação), AUC dentro do estabelecimento com *bootstrap* de estabelecimentos (1.000 reamostragens) e valores SHAP dos dois modelos.
+- **Variáveis excluídas.** Raça/cor não entra no modelo, por três problemas do registro: a série não é comparável entre o treino e o teste, porque o campo deixou de admitir "sem informação" em 2023; a ausência no SIH-SUS é maior que nos sistemas de estatísticas vitais e não é aleatória; e a raça/cor registrada pode não corresponder à autodeclaração, com pessoas pretas e pardas registradas como brancas (Soares et al., 2026, [CSHS 2026](https://proceedings.science/proceedings/cshs-2026/paper/237600)). A exclusão não torna o modelo neutro: variáveis como a UF e as características do estabelecimento podem transmitir parte da desigualdade racial na mortalidade materna, e a equidade das predições por raça/cor não pôde ser avaliada. Também ficam fora os códigos de estabelecimento e de município, o ano e os rótulos de near miss, que são desfecho.
+- **O que não foi feito.** Não houve busca de hiperparâmetros. A análise completa da equipe incluiu regressão logística, conjuntos intermediários de variáveis, benefício líquido, análises de sensibilidade e recalibração, que não são reportados no artigo e não estão neste repositório.
 
 ## Execução
 
@@ -91,7 +95,7 @@ python scripts/executar_notebook.py notebooks/predicao/04_preditores_modelo.ipyn
 python scripts/executar_notebook.py notebooks/predicao/05_desempenho_contribuicao.ipynb
 ```
 
-Os resultados são gravados em `resultados/`. O notebook 01 faz cerca de 5 mil consultas à PCDaS e leva de 2 a 3 horas. Na predição, a extração do 03 leva algumas horas, e o cálculo dos valores SHAP no 05, cerca de 40 minutos. Os arquivos intermediários da predição (amostra, preditores, predições por internação e modelos ajustados) contêm dados por internação e não vão para o repositório; só os resultados agregados do 05 são gravados em `resultados/predicao/`.
+Os resultados são gravados em `resultados/`. O notebook 01 faz cerca de 5 mil consultas à PCDaS e leva de 2 a 3 horas. Na predição, a extração do 03 leva algumas horas, e o cálculo dos valores SHAP no 05, cerca de 40 minutos por modelo. Os arquivos intermediários da predição (amostra, preditores, predições por internação e modelos ajustados) contêm dados por internação e não vão para o repositório; só os resultados agregados do 05 são gravados em `resultados/predicao/`.
 
 O índice da PCDaS é atualizado à medida que novas competências são processadas. Por isso, cada execução grava, junto com os resultados, a data e a hora da extração e a versão do Elasticsearch. Os anos mais recentes podem aumentar em execuções posteriores, porque AIH de competências recentes continuam a ser incorporadas.
 
