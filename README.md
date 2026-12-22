@@ -6,6 +6,19 @@ Adequação do Sistema de Informações Hospitalares do Sistema Único de Saúde
 
 Este repositório contém o código das análises do artigo de mesmo tema. O estudo avalia, campo a campo e ano a ano, o preenchimento da Autorização de Internação Hospitalar (AIH) nas internações para o parto, a estabilidade dos desfechos maternos registrados no sistema (óbito hospitalar e near miss materno) e o efeito de mudanças normativas sobre os registros. O objetivo é identificar o que o SIH-SUS já permite analisar sobre a saúde materna e o que precisaria ser preenchido ou incluído para que o sistema sustente análises individuais, no contexto da transformação digital do SUS.
 
+## Principais resultados
+
+Os números são os desta versão (extração da PCDaS de 10/12/2026) e saem dos notebooks e arquivos indicados.
+
+- **Coorte.** 20.420.860 internações para o parto de mulheres de 10 a 49 anos, de 2015 a 2025 (`campos_01`, `predicao/03`).
+- **Campos da AIH.** Dos 114 campos do arquivo reduzido, 44 foram informativos, 30 estavam desativados, 23 eram condicionais, 12 eram pouco informativos e 5 não existiam no período (`campos_01`; [`resultados/classificacao_campos_2025.csv`](resultados/classificacao_campos_2025.csv)).
+- **Óbito hospitalar.** 6.214 óbitos, com frequência anual de 26,6 a 39,2 por 100 mil internações para o parto e o maior valor em 2021 (`predicao/03`).
+- **Near miss materno.** 59.359 internações com near miss em mulheres que sobreviveram; a frequência passou de 176,4 por 100 mil internações em 2015 para 428,9 em 2025 (`predicao/03`).
+- **Predição do óbito.** Com as variáveis da mulher e do estabelecimento, AUC de 0,654 (IC95% 0,642; 0,666) e de 0,576 dentro do estabelecimento; com o acréscimo das variáveis da internação, 0,781 (IC95% 0,767; 0,793) (`predicao/05`; [`resultados/predicao/tabela2_desempenho.csv`](resultados/predicao/tabela2_desempenho.csv)).
+- **Predição do near miss.** Com as variáveis da mulher e do estabelecimento, AUC de 0,777 (IC95% 0,774; 0,780) e de 0,555 dentro do estabelecimento; com o acréscimo das variáveis da internação, 0,903 (IC95% 0,901; 0,906). Em 29,9% dos near miss do período de avaliação, o procedimento realizado era um dos critérios que definem o desfecho (`predicao/05`).
+
+A discussão e as limitações de cada resultado estão no notebook correspondente.
+
 ## Dados
 
 | Item | Descrição |
@@ -62,7 +75,7 @@ A predição avalia se o SIH-SUS sustenta modelos de probabilidade de óbito hos
 - **Algoritmo.** Gradient boosting por histograma (`HistGradientBoostingClassifier`), com hiperparâmetros fixos e declarados, ajustado com os pesos de amostragem.
 - **Medidas.** AUC ponderada com IC95% por *bootstrap* estratificado pelos estratos de amostragem (300 reamostragens), diferença de AUC entre os modelos, calibração (O/E, intercepto de calibração geral e inclinação), AUC dentro do estabelecimento com *bootstrap* de estabelecimentos (1.000 reamostragens) e valores SHAP dos dois modelos.
 - **Variáveis excluídas.** Raça/cor não entra no modelo, por três problemas do registro: a série não é comparável entre o treino e o teste, porque o campo deixou de admitir "sem informação" em 2023; e, segundo revisão integrativa (Soares et al., 2026, [CSHS 2026](https://proceedings.science/proceedings/cshs-2026/paper/237600)), a ausência de informação nos sistemas assistenciais, como o SIH-SUS, é maior que nos de estatísticas vitais e não é aleatória, e a raça/cor registrada pode não corresponder à autodeclaração, com pessoas pretas e pardas registradas como brancas. A exclusão não torna o modelo neutro: variáveis como a UF e as características do estabelecimento podem transmitir ao modelo parte de desigualdades por raça/cor, e, sem o dado, não há grupos de comparação para testar o viés das predições (Fiske et al., *Lancet Digit Health* 2025; 7: e286–94). A equidade das predições por raça/cor não pôde ser avaliada. Também ficam fora os códigos de estabelecimento e de município, o ano e os rótulos de near miss, que são desfecho. A permanência é medida pelos dias de permanência (`DIAS_PERM`), e não pelas diárias cobradas, que o SIH-SUS acresce de um dia quando a saída é por óbito; as diárias de acompanhante (`DIAR_ACOM`) contam diárias cobradas, não a presença do acompanhante garantida pela Lei nº 11.108/2005 (Portaria GM/MS nº 2.418/2005, hoje art. 92 da Portaria de Consolidação GM/MS nº 3/2017), e não foram usadas.
-- **O que não foi feito.** Não houve busca de hiperparâmetros, outros algoritmos, benefício líquido, análises de sensibilidade nem recalibração.
+- **Limitações.** Não houve busca de hiperparâmetros, comparação com outros algoritmos, cálculo de benefício líquido nem recalibração; a única análise de sensibilidade é a do modelo de near miss sem o procedimento realizado. As limitações de cada etapa estão descritas ao fim dos notebooks.
 
 ## Execução
 
@@ -71,7 +84,7 @@ Ordem dos notebooks:
 1. `campos_01_completude` → `campos_02_analises_complementares`;
 2. `near_miss/01_extracao_rd_sp_healthbr` → `near_miss/02_desfecho_rotulos_por_aih` → `predicao/03_coorte_amostra` → `predicao/04_preditores_modelo` → `predicao/05_desempenho_contribuicao`.
 
-`campos_02` depende também dos rótulos do `near_miss/02`. Cada notebook termina com uma verificação que compara os números com os reportados no artigo e avisa quando diferem, sem interromper a execução.
+`campos_02` depende também dos rótulos do `near_miss/02`. Cada notebook termina com uma verificação que compara os números com os valores publicados nesta versão do repositório e avisa quando diferem, sem interromper a execução.
 
 **No Google Colab** (ambiente para o qual os notebooks foram escritos):
 
@@ -142,11 +155,28 @@ As limitações do SIH-SUS para análises epidemiológicas, com a norma de orige
 
 ## Como citar
 
-Até a publicação do artigo, cite o repositório:
+O repositório pode ser citado sozinho. O DOI abaixo aponta sempre para a versão mais recente, e cada versão tem também um DOI próprio na página do Zenodo.
 
-> Soares MQ, Reami ER, Souza LGA, Machado RCG, Chiavegatto Filho ADP. sih-sus-desfechos-maternos [código]. Zenodo; 2026. https://doi.org/10.5281/zenodo.25398397
+> Soares MQ, Reami ER, Souza LGA, Machado RCG, Chiavegatto Filho ADP. Adequação do Sistema de Informações Hospitalares do Sistema Único de Saúde à análise e à predição de desfechos maternos: avaliação da qualidade dos dados nas internações para o parto, Brasil, 2015-2025 [software]. Zenodo; 2026. https://doi.org/10.5281/zenodo.25398397
 
-Os metadados de citação estão em [`CITATION.cff`](CITATION.cff).
+Quando o artigo correspondente for publicado, cite o artigo para os resultados e este repositório para o código e as tabelas. Os metadados de citação estão em [`CITATION.cff`](CITATION.cff).
+
+## Referências
+
+1. Bissoli SSP. healthbr-data: redistribution of Brazilian public health data [Internet]. 2026. https://github.com/SidneyBissoli/healthbr-data
+2. Correa HFS, Domingues RMSM, Pina MF. Análise espacial da morbimortalidade materna em usuárias do Sistema Único de Saúde no Município do Rio de Janeiro, Brasil, 2014-2016. Cad Saude Publica. 2023;39(9):e00247322. https://doi.org/10.1590/0102-311XPT247322
+3. Fiske A, Blacker S, Geneviève LD, Willem T, Fritzsche MC, Buyx A, et al. Weighing the benefits and risks of collecting race and ethnicity data in clinical settings for medical artificial intelligence. Lancet Digit Health. 2025;7(4):e286-94. https://doi.org/10.1016/j.landig.2025.01.003
+4. King G, Zeng L. Logistic regression in rare events data. Polit Anal. 2001;9(2):137-63. https://doi.org/10.1093/oxfordjournals.pan.a004868
+5. Lundberg SM, Lee SI. A unified approach to interpreting model predictions. In: Advances in Neural Information Processing Systems 30; 2017. p. 4765-74. https://papers.nips.cc/paper/7062-a-unified-approach-to-interpreting-model-predictions
+6. Marques JA, Domingues RMSM, Dias MAB, Coeli CM, Pinheiro RS, Saraceni V. Predictive factors for recording the death of women of childbearing age in the Hospital Information System (SIH/SUS), Brazil, 2012-2020. Rev Bras Epidemiol. 2024;27:e240051. https://doi.org/10.1590/1980-549720240051
+7. Nakamura-Pereira M, Mendes-Silva W, Dias MAB, Reichenheim ME, Lobato G. Sistema de Informações Hospitalares do Sistema Único de Saúde (SIH-SUS): uma avaliação do seu desempenho para a identificação do near miss materno. Cad Saude Publica. 2013;29(7):1333-45. https://doi.org/10.1590/S0102-311X2013000700008
+8. Pedregosa F, Varoquaux G, Gramfort A, Michel V, Thirion B, Grisel O, et al. Scikit-learn: machine learning in Python. J Mach Learn Res. 2011;12:2825-30. https://jmlr.org/papers/v12/pedregosa11a.html
+9. Pedroso M. SIH [conjunto de dados]. Synapse; 2021. https://doi.org/10.7303/SYN26343713
+10. Ranzani OT, Marinho MF, Bierrenbach AL. Usefulness of the Hospital Information System for maternal mortality surveillance in Brazil. Rev Bras Epidemiol. 2023;26:e230007. https://doi.org/10.1590/1980-549720230007
+11. Soares MQ, Souza LGA, Franco FO, Chiavegatto Filho ADP. Qualidade dos dados de raça/cor nos sistemas de informação de saúde e seus impactos na equidade do SUS: uma revisão integrativa. In: Anais do 10º Congresso Brasileiro de Ciências Sociais e Humanas em Saúde; 2026; Manaus. Campinas: Galoá; 2026. https://proceedings.science/proceedings/cshs-2026/paper/237600
+12. Van Calster B, McLernon DJ, van Smeden M, Wynants L, Steyerberg EW. Calibration: the Achilles heel of predictive analytics. BMC Med. 2019;17(1):230. https://doi.org/10.1186/s12916-019-1466-7
+
+As normas citadas estão na seção Normas pertinentes.
 
 ## Autoria e financiamento
 
