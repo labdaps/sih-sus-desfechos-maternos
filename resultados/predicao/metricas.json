@@ -1,0 +1,39 @@
+{
+ "desfecho": "obito",
+ "linhas_teste": 316843,
+ "eventos_teste": 1554,
+ "frequencia_teste": 0.00030579635040446033,
+ "frequencia_treino": 0.0003040088311369303,
+ "auc_mulher_estabelecimento": [
+  0.6537335649240092,
+  0.6418662331330571,
+  0.665801546348968
+ ],
+ "auc_mulher_estabelecimento_internacao": [
+  0.780920669510486,
+  0.7665164796597788,
+  0.7927697219492822
+ ],
+ "diferenca_auc": [
+  0.12718710458647675,
+  0.11302247642341916,
+  0.14181166830489614
+ ],
+ "calibracao_mulher_estabelecimento": [
+  0.8798114580429235,
+  -0.12832938612717415,
+  0.703631590727124
+ ],
+ "calibracao_mulher_estabelecimento_internacao": [
+  0.9739929226000222,
+  -0.027261621914479842,
+  0.8549250793287536
+ ],
+ "dentro_mulher_estabelecimento": 0.576388933463092,
+ "dentro_mulher_estabelecimento_internacao": 0.7157675314629169,
+ "estabelecimentos_com_pares": 641,
+ "b_boot": 300,
+ "b_hosp": 1000,
+ "semente": 20261113,
+ "shap": "0.54.1"
+}

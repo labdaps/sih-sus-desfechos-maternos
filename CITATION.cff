@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Se usar este código ou estes resultados, cite-os como abaixo."
 title: "Adequação do Sistema de Informações Hospitalares do Sistema Único de Saúde à análise e à predição de desfechos maternos: avaliação da qualidade dos dados nas internações para o parto, Brasil, 2015-2025"
 type: software
-version: "1.1"
+version: "1.2"
 authors:
   - given-names: Marcela Quaresma
     family-names: Soares
@@ -34,4 +34,10 @@ abstract: >-
   Internação Hospitalar (AIH reduzida) do SIH-SUS nas internações para o parto,
   Brasil, 2015-2025 (20.420.860 internações), com análises complementares sobre
   laqueadura tubária, diagnóstico secundário e near miss materno, óbito
-  hospitalar comparado ao SIM e raça/cor. Dados acessados pela PCDaS/ICICT/Fiocruz.
+  hospitalar comparado ao SIM e raça/cor, e predição do óbito hospitalar na
+  internação para o parto (amostra caso-controle aninhada com pesos, validação
+  temporal com treino de 2015 a 2022 e teste de 2023 a 2025, gradient boosting
+  com dois conjuntos de variáveis: mulher e estabelecimento; mulher,
+  estabelecimento e internação; discriminação, calibração, discriminação dentro
+  do estabelecimento e valores SHAP). Dados acessados pela PCDaS/ICICT/Fiocruz;
+  arquivos SP do SIH-SUS obtidos do healthbr-data.
