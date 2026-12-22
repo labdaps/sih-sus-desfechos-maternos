@@ -1,39 +1,96 @@
 {
- "desfecho": "obito",
- "linhas_teste": 316843,
- "eventos_teste": 1554,
- "frequencia_teste": 0.00030579635040446033,
- "frequencia_treino": 0.0003040088311369303,
- "auc_mulher_estabelecimento": [
-  0.6537335649240092,
-  0.6418662331330571,
-  0.665801546348968
- ],
- "auc_mulher_estabelecimento_internacao": [
-  0.780920669510486,
-  0.7665164796597788,
-  0.7927697219492822
- ],
- "diferenca_auc": [
-  0.12718710458647675,
-  0.11302247642341916,
-  0.14181166830489614
- ],
- "calibracao_mulher_estabelecimento": [
-  0.8798114580429235,
-  -0.12832938612717415,
-  0.703631590727124
- ],
- "calibracao_mulher_estabelecimento_internacao": [
-  0.9739929226000222,
-  -0.027261621914479842,
-  0.8549250793287536
- ],
- "dentro_mulher_estabelecimento": 0.576388933463092,
- "dentro_mulher_estabelecimento_internacao": 0.7157675314629169,
- "estabelecimentos_com_pares": 641,
  "b_boot": 300,
  "b_hosp": 1000,
  "semente": 20261113,
- "shap": "0.54.1"
+ "sementes": {
+  "obito": {
+   "boot": 20261114,
+   "hosp": 20261115,
+   "shap": 20261113
+  },
+  "near_miss": {
+   "boot": 20261124,
+   "hosp": 20261125,
+   "shap": 20261123
+  }
+ },
+ "shap": "0.54.1",
+ "obito": {
+  "populacao": "todas as internações",
+  "linhas_teste": 316843,
+  "eventos_teste": 1554,
+  "frequencia_teste": 0.00030579635040446033,
+  "frequencia_treino": 0.0003040088311369303,
+  "auc_mulher_estabelecimento": [
+   0.6537335649240092,
+   0.6418662331330571,
+   0.665801546348968
+  ],
+  "auc_mulher_estabelecimento_internacao": [
+   0.780920669510486,
+   0.7665164796597788,
+   0.7927697219492822
+  ],
+  "diferenca_auc": [
+   0.12718710458647675,
+   0.11302247642341916,
+   0.14181166830489614
+  ],
+  "calibracao_mulher_estabelecimento": [
+   0.8798114580429235,
+   -0.12832938612717415,
+   0.703631590727124
+  ],
+  "calibracao_mulher_estabelecimento_internacao": [
+   0.9739929226000222,
+   -0.027261621914479842,
+   0.8549250793287536
+  ],
+  "dentro_mulher_estabelecimento": 0.576388933463092,
+  "dentro_mulher_estabelecimento_internacao": 0.7157675314629169,
+  "estabelecimentos_com_pares": 641
+ },
+ "near_miss": {
+  "populacao": "internações sem óbito",
+  "linhas_teste": 315289,
+  "eventos_teste": 21797,
+  "frequencia_teste": 0.004290528919826314,
+  "frequencia_treino": 0.0024512129404163723,
+  "auc_mulher_estabelecimento": [
+   0.776819648171194,
+   0.7736268050396143,
+   0.779752873865376
+  ],
+  "auc_mulher_estabelecimento_internacao": [
+   0.9033537532118562,
+   0.9011434329371367,
+   0.9056325254868444
+  ],
+  "diferenca_auc": [
+   0.1265341050406622,
+   0.12388610820118719,
+   0.12937144809276993
+  ],
+  "calibracao_mulher_estabelecimento": [
+   1.6504136452816276,
+   0.5116343434824657,
+   0.845741901335303
+  ],
+  "calibracao_mulher_estabelecimento_internacao": [
+   0.9571396735883059,
+   -0.07197749190660085,
+   0.7352275391121305
+  ],
+  "dentro_mulher_estabelecimento": 0.5547463652624532,
+  "dentro_mulher_estabelecimento_internacao": 0.8114467937464648,
+  "estabelecimentos_com_pares": 791,
+  "eventos_teste_procedimento_na_lista": 6509,
+  "nao_eventos_teste_procedimento_na_lista": 0,
+  "auc_mulher_estabelecimento_internacao_sem_procedimento_realizado": [
+   0.8815790566355645,
+   0.8792988329936172,
+   0.8840407163218093
+  ],
+  "dentro_mulher_estabelecimento_internacao_sem_procedimento_realizado": 0.7982212863000098
+ }
 }

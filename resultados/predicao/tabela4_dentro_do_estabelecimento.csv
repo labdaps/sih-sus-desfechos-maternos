@@ -1,3 +1,5 @@
-modelo,AUC global,dentro,dentro do estabelecimento (IC95%),estabelecimentos com pares
-Mulher e estabelecimento,0.654,0.576388933463092,"0,576 (IC95% 0,548; 0,603)",641
-"Mulher, estabelecimento e internação",0.781,0.7157675314629169,"0,716 (IC95% 0,681; 0,756)",641
+desfecho,modelo,AUC global,dentro,dentro do estabelecimento (IC95%),estabelecimentos com pares
+Óbito hospitalar,Mulher e estabelecimento,0.654,0.576388933463092,"0,576 (IC95% 0,548; 0,603)",641
+Óbito hospitalar,"Mulher, estabelecimento e internação",0.781,0.7157675314629169,"0,716 (IC95% 0,681; 0,756)",641
+Near miss materno,Mulher e estabelecimento,0.777,0.5547463652624532,"0,555 (IC95% 0,523; 0,583)",791
+Near miss materno,"Mulher, estabelecimento e internação",0.903,0.8114467937464648,"0,811 (IC95% 0,743; 0,868)",791

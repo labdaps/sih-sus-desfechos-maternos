@@ -1,0 +1,2 @@
+desfecho,modelo,variaveis,iteracoes,auc,AUC (IC95%),AUC com menos AUC sem o procedimento (IC95%),dentro,dentro do estabelecimento (IC95%),estabelecimentos com pares
+Near miss materno,"Mulher, estabelecimento e internação, sem o procedimento realizado",23,500,0.8815790566355645,"0,882 (IC95% 0,879; 0,884)","0,022 (IC95% 0,020; 0,023)",0.7982212863000098,"0,798 (IC95% 0,743; 0,848)",791

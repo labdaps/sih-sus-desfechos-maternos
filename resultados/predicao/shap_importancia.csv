@@ -1,41 +1,81 @@
-modelo,rotulo,media_abs_shap,proporcao_%
-Mulher e estabelecimento,Idade,0.2364,19.1
-Mulher e estabelecimento,Registro de UTI no estabelecimento (ano anterior),0.221,17.8
-Mulher e estabelecimento,Distância entre residência e internação,0.1611,13.0
-Mulher e estabelecimento,Volume de partos do estabelecimento (ano anterior),0.1562,12.6
-Mulher e estabelecimento,Natureza jurídica do estabelecimento,0.1264,10.2
-Mulher e estabelecimento,UF de residência,0.1145,9.2
-Mulher e estabelecimento,UF do estabelecimento,0.1103,8.9
-Mulher e estabelecimento,Dia da semana da internação,0.0425,3.4
-Mulher e estabelecimento,Mês da internação,0.0307,2.5
-Mulher e estabelecimento,Gestão do estabelecimento,0.0172,1.4
-Mulher e estabelecimento,Residência em faixa de fronteira,0.0104,0.8
-Mulher e estabelecimento,Estabelecimento em capital,0.0062,0.5
-Mulher e estabelecimento,Residência na Amazônia Legal,0.0026,0.2
-Mulher e estabelecimento,Residência em capital,0.0025,0.2
-Mulher e estabelecimento,Internação no município de residência,0.0003,0.0
-Mulher e estabelecimento,Estabelecimento sem registro no ano anterior,0.0,0.0
-"Mulher, estabelecimento e internação",Dias de permanência,0.3709,24.5
-"Mulher, estabelecimento e internação",UF do estabelecimento,0.1819,12.0
-"Mulher, estabelecimento e internação",Volume de partos do estabelecimento (ano anterior),0.1394,9.2
-"Mulher, estabelecimento e internação",Idade,0.1348,8.9
-"Mulher, estabelecimento e internação",Natureza jurídica do estabelecimento,0.1278,8.5
-"Mulher, estabelecimento e internação",Grupo do diagnóstico principal,0.122,8.1
-"Mulher, estabelecimento e internação",Procedimento realizado,0.0999,6.6
-"Mulher, estabelecimento e internação",UF de residência,0.0874,5.8
-"Mulher, estabelecimento e internação",Passagem por UTI,0.0635,4.2
-"Mulher, estabelecimento e internação",Distância entre residência e internação,0.06,4.0
-"Mulher, estabelecimento e internação",Procedimento solicitado,0.0302,2.0
-"Mulher, estabelecimento e internação",Dia da semana da internação,0.0224,1.5
-"Mulher, estabelecimento e internação",Mês da internação,0.0146,1.0
-"Mulher, estabelecimento e internação",Estabelecimento em capital,0.0133,0.9
-"Mulher, estabelecimento e internação",Especialidade do leito,0.0099,0.7
-"Mulher, estabelecimento e internação",Caráter da internação,0.0087,0.6
-"Mulher, estabelecimento e internação",Residência em capital,0.0072,0.5
-"Mulher, estabelecimento e internação",Capítulo do diagnóstico principal,0.0058,0.4
-"Mulher, estabelecimento e internação",Internação no município de residência,0.0036,0.2
-"Mulher, estabelecimento e internação",Gestão do estabelecimento,0.0035,0.2
-"Mulher, estabelecimento e internação",Registro de UTI no estabelecimento (ano anterior),0.0032,0.2
-"Mulher, estabelecimento e internação",Residência em faixa de fronteira,0.0013,0.1
-"Mulher, estabelecimento e internação",Residência na Amazônia Legal,0.0012,0.1
-"Mulher, estabelecimento e internação",Estabelecimento sem registro no ano anterior,0.0,0.0
+desfecho,modelo,rotulo,media_abs_shap,proporcao_%
+Óbito hospitalar,Mulher e estabelecimento,Idade,0.2364,19.1
+Óbito hospitalar,Mulher e estabelecimento,Registro de UTI no estabelecimento (ano anterior),0.221,17.8
+Óbito hospitalar,Mulher e estabelecimento,Distância entre residência e internação,0.1611,13.0
+Óbito hospitalar,Mulher e estabelecimento,Volume de partos do estabelecimento (ano anterior),0.1562,12.6
+Óbito hospitalar,Mulher e estabelecimento,Natureza jurídica do estabelecimento,0.1264,10.2
+Óbito hospitalar,Mulher e estabelecimento,UF de residência,0.1145,9.2
+Óbito hospitalar,Mulher e estabelecimento,UF do estabelecimento,0.1103,8.9
+Óbito hospitalar,Mulher e estabelecimento,Dia da semana da internação,0.0425,3.4
+Óbito hospitalar,Mulher e estabelecimento,Mês da internação,0.0307,2.5
+Óbito hospitalar,Mulher e estabelecimento,Gestão do estabelecimento,0.0172,1.4
+Óbito hospitalar,Mulher e estabelecimento,Residência em faixa de fronteira,0.0104,0.8
+Óbito hospitalar,Mulher e estabelecimento,Estabelecimento em capital,0.0062,0.5
+Óbito hospitalar,Mulher e estabelecimento,Residência na Amazônia Legal,0.0026,0.2
+Óbito hospitalar,Mulher e estabelecimento,Residência em capital,0.0025,0.2
+Óbito hospitalar,Mulher e estabelecimento,Internação no município de residência,0.0003,0.0
+Óbito hospitalar,Mulher e estabelecimento,Estabelecimento sem registro no ano anterior,0.0,0.0
+Óbito hospitalar,"Mulher, estabelecimento e internação",Dias de permanência,0.3709,24.5
+Óbito hospitalar,"Mulher, estabelecimento e internação",UF do estabelecimento,0.1819,12.0
+Óbito hospitalar,"Mulher, estabelecimento e internação",Volume de partos do estabelecimento (ano anterior),0.1394,9.2
+Óbito hospitalar,"Mulher, estabelecimento e internação",Idade,0.1348,8.9
+Óbito hospitalar,"Mulher, estabelecimento e internação",Natureza jurídica do estabelecimento,0.1278,8.5
+Óbito hospitalar,"Mulher, estabelecimento e internação",Grupo do diagnóstico principal,0.122,8.1
+Óbito hospitalar,"Mulher, estabelecimento e internação",Procedimento realizado,0.0999,6.6
+Óbito hospitalar,"Mulher, estabelecimento e internação",UF de residência,0.0874,5.8
+Óbito hospitalar,"Mulher, estabelecimento e internação",Passagem por UTI,0.0635,4.2
+Óbito hospitalar,"Mulher, estabelecimento e internação",Distância entre residência e internação,0.06,4.0
+Óbito hospitalar,"Mulher, estabelecimento e internação",Procedimento solicitado,0.0302,2.0
+Óbito hospitalar,"Mulher, estabelecimento e internação",Dia da semana da internação,0.0224,1.5
+Óbito hospitalar,"Mulher, estabelecimento e internação",Mês da internação,0.0146,1.0
+Óbito hospitalar,"Mulher, estabelecimento e internação",Estabelecimento em capital,0.0133,0.9
+Óbito hospitalar,"Mulher, estabelecimento e internação",Especialidade do leito,0.0099,0.7
+Óbito hospitalar,"Mulher, estabelecimento e internação",Caráter da internação,0.0087,0.6
+Óbito hospitalar,"Mulher, estabelecimento e internação",Residência em capital,0.0072,0.5
+Óbito hospitalar,"Mulher, estabelecimento e internação",Capítulo do diagnóstico principal,0.0058,0.4
+Óbito hospitalar,"Mulher, estabelecimento e internação",Internação no município de residência,0.0036,0.2
+Óbito hospitalar,"Mulher, estabelecimento e internação",Gestão do estabelecimento,0.0035,0.2
+Óbito hospitalar,"Mulher, estabelecimento e internação",Registro de UTI no estabelecimento (ano anterior),0.0032,0.2
+Óbito hospitalar,"Mulher, estabelecimento e internação",Residência em faixa de fronteira,0.0013,0.1
+Óbito hospitalar,"Mulher, estabelecimento e internação",Residência na Amazônia Legal,0.0012,0.1
+Óbito hospitalar,"Mulher, estabelecimento e internação",Estabelecimento sem registro no ano anterior,0.0,0.0
+Near miss materno,Mulher e estabelecimento,UF do estabelecimento,0.7023,31.9
+Near miss materno,Mulher e estabelecimento,Registro de UTI no estabelecimento (ano anterior),0.3763,17.1
+Near miss materno,Mulher e estabelecimento,Volume de partos do estabelecimento (ano anterior),0.2441,11.1
+Near miss materno,Mulher e estabelecimento,Idade,0.1683,7.7
+Near miss materno,Mulher e estabelecimento,Natureza jurídica do estabelecimento,0.1621,7.4
+Near miss materno,Mulher e estabelecimento,Distância entre residência e internação,0.1532,7.0
+Near miss materno,Mulher e estabelecimento,Estabelecimento em capital,0.1377,6.3
+Near miss materno,Mulher e estabelecimento,UF de residência,0.1264,5.7
+Near miss materno,Mulher e estabelecimento,Gestão do estabelecimento,0.0579,2.6
+Near miss materno,Mulher e estabelecimento,Mês da internação,0.0224,1.0
+Near miss materno,Mulher e estabelecimento,Dia da semana da internação,0.0206,0.9
+Near miss materno,Mulher e estabelecimento,Residência na Amazônia Legal,0.0094,0.4
+Near miss materno,Mulher e estabelecimento,Residência em faixa de fronteira,0.0084,0.4
+Near miss materno,Mulher e estabelecimento,Residência em capital,0.006,0.3
+Near miss materno,Mulher e estabelecimento,Internação no município de residência,0.0047,0.2
+Near miss materno,Mulher e estabelecimento,Estabelecimento sem registro no ano anterior,0.0001,0.0
+Near miss materno,"Mulher, estabelecimento e internação",UF do estabelecimento,0.725,26.7
+Near miss materno,"Mulher, estabelecimento e internação",Dias de permanência,0.4731,17.4
+Near miss materno,"Mulher, estabelecimento e internação",Procedimento realizado,0.3812,14.0
+Near miss materno,"Mulher, estabelecimento e internação",Volume de partos do estabelecimento (ano anterior),0.1882,6.9
+Near miss materno,"Mulher, estabelecimento e internação",Procedimento solicitado,0.1539,5.7
+Near miss materno,"Mulher, estabelecimento e internação",Registro de UTI no estabelecimento (ano anterior),0.1487,5.5
+Near miss materno,"Mulher, estabelecimento e internação",UF de residência,0.1097,4.0
+Near miss materno,"Mulher, estabelecimento e internação",Idade,0.0983,3.6
+Near miss materno,"Mulher, estabelecimento e internação",Natureza jurídica do estabelecimento,0.0773,2.8
+Near miss materno,"Mulher, estabelecimento e internação",Grupo do diagnóstico principal,0.0739,2.7
+Near miss materno,"Mulher, estabelecimento e internação",Distância entre residência e internação,0.0595,2.2
+Near miss materno,"Mulher, estabelecimento e internação",Gestão do estabelecimento,0.0535,2.0
+Near miss materno,"Mulher, estabelecimento e internação",Estabelecimento em capital,0.0403,1.5
+Near miss materno,"Mulher, estabelecimento e internação",Caráter da internação,0.0308,1.1
+Near miss materno,"Mulher, estabelecimento e internação",Mês da internação,0.0299,1.1
+Near miss materno,"Mulher, estabelecimento e internação",Dia da semana da internação,0.0279,1.0
+Near miss materno,"Mulher, estabelecimento e internação",Passagem por UTI,0.0202,0.7
+Near miss materno,"Mulher, estabelecimento e internação",Especialidade do leito,0.0079,0.3
+Near miss materno,"Mulher, estabelecimento e internação",Residência em faixa de fronteira,0.0054,0.2
+Near miss materno,"Mulher, estabelecimento e internação",Residência em capital,0.0053,0.2
+Near miss materno,"Mulher, estabelecimento e internação",Capítulo do diagnóstico principal,0.0021,0.1
+Near miss materno,"Mulher, estabelecimento e internação",Residência na Amazônia Legal,0.0008,0.0
+Near miss materno,"Mulher, estabelecimento e internação",Internação no município de residência,0.0006,0.0
+Near miss materno,"Mulher, estabelecimento e internação",Estabelecimento sem registro no ano anterior,0.0002,0.0
