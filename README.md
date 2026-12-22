@@ -180,9 +180,15 @@ As normas citadas estão na seção Normas pertinentes.
 
 ## Autoria e financiamento
 
-Marcela Quaresma Soares, Elderclei Regis Reami, Letícia Gabrielle de Assis Souza, Rafaela Cristina Gomes Machado e Alexandre Dias Porto Chiavegatto Filho. Laboratório de Big Data e Análise Preditiva em Saúde (LABDAPS), Faculdade de Saúde Pública da Universidade de São Paulo.
+- Marcela Quaresma Soares
+- Elderclei Regis Reami
+- Letícia Gabrielle de Assis Souza
+- Rafaela Cristina Gomes Machado
+- Alexandre Dias Porto Chiavegatto Filho
 
-Marcela Quaresma Soares recebe bolsa de pós-doutorado da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), processo nº 2024/07552-3.
+Laboratório de Big Data e Análise Preditiva em Saúde (LABDAPS), Faculdade de Saúde Pública da Universidade de São Paulo.
+
+> O presente trabalho faz parte do projeto de pós-doutorado de Marcela Quaresma Soares e foi realizado com apoio da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), Brasil. Processo nº 2024/07552-3.
 
 ## Licença
 
